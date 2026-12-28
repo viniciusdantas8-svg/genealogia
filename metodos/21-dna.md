@@ -43,7 +43,9 @@ Ordem de grandeza: primo direito, perto de 870 cM; primo de 2.º grau, perto de 
 
 **MyHeritage**
 - Sem pagar: a lista de correspondências, o total em cM, o maior segmento, a faixa de idade, quem administra o kit e o tamanho da árvore.
-- Pede assinatura: a árvore inteira do primo, as correspondências em comum além da primeira e os lugares em comum. O Y-DNA é um produto à parte.
+- Pede assinatura: as correspondências em comum além da primeira, os lugares em comum e a pesquisa nas árvores de outras famílias. O Y-DNA é um produto à parte.
+- Com assinatura (testado no mesmo dia): a lista de correspondências em comum mostra, lado a lado, quanto cada primo divide com você e com o outro primo. É o que deixa ver os grupos. A pesquisa por nome nas árvores de outras famílias achou, em minutos, antepassados que a memória da família dava só pelo primeiro nome.
+- A assinatura não abre a árvore de um primo que a deixou privada: os nomes continuam como "Private". Isso só o convite dele resolve. Peça o convite antes de pensar em pagar por causa de uma árvore.
 - O kit de uma pessoa idosa quase sempre é administrado por filho ou neto. Escreva para quem administra.
 
 **Genera**
@@ -58,6 +60,7 @@ Rita Curió divide 480 cM com Bento Jatobá. Sozinho, o número sugere primo dir
 - **Vila pequena, primos casando entre si.** No sertão e em colônias de imigrantes, o total sobe e o parentesco parece mais próximo do que é. Olhe o maior segmento e o número de pedaços.
 - **Total alto não escolhe o parentesco.** Meio-irmão do avô e primo direito com uma geração de diferença dão o mesmo número.
 - **Árvore de primo é árvore de terceiros.** Vale como pista, nível "família" em [02](02-prova.md), até aparecer o papel.
+- **Cinco árvores iguais não são cinco provas.** Árvores on-line copiam umas das outras. Conte como uma pista só, até achar quem viu o documento.
 - **Haplogrupo não confirma lenda de origem.** Ele fala de milhares de anos, numa linha só entre as dezenas que você tem.
 - **Site diferente, número diferente.** O mesmo par de pessoas dá totais um pouco diferentes em cada site.
 
@@ -68,4 +71,4 @@ Rita Curió divide 480 cM com Bento Jatobá. Sozinho, o número sugere primo dir
 - Não suba o DNA de outra pessoa sem ela saber.
 
 ## O que testamos e o que não
-Testado: as três telas acima, com um kit, numa manhã. Não testado: Ancestry, 23andMe e FamilyTreeDNA por dentro, o envio do arquivo de um site para outro, as ferramentas pagas do GEDmatch e a assinatura do MyHeritage.
+Testado: as três telas acima, com um kit, numa manhã. A assinatura do MyHeritage foi testada depois, no mesmo dia, só no que está descrito acima. Não testado: Ancestry, 23andMe e FamilyTreeDNA por dentro, o envio do arquivo de um site para outro e as ferramentas pagas do GEDmatch.
