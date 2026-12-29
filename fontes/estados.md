@@ -4,6 +4,7 @@ Endereços abertos em 26/12/2026. **Guia** diz se já existe um arquivo só do e
 
 | UF | Arquivo | Destaque para genealogia | Guia |
 |---|---|---|---|
+| AC | [Instituições no CONARQ](https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-do-acre) | Fichas de 248 seringueiros que lutaram na Revolução Acreana, com a cidade de onde vieram: a maioria do Ceará e do Rio Grande do Norte. Não conferimos o endereço do arquivo público | [curto](acre.md) |
 | AL | [Arquivo Público de Alagoas](https://www.arquivopublico.al.gov.br) | [Catálogo do acervo](https://www.arquivopublico.al.gov.br/documentos?task=download.send&id=128&catid=9&m=0) em PDF: caixas de nascimento, casamento e óbito, por cidade e povoado, a maioria de 1930 a 1975. Sem nomes. Nas mais novas há gente viva, que não se pesquisa | [curto](alagoas.md) |
 | BA | [Arquivo Público da Bahia](https://www.ba.gov.br/fpc/) | Índices de inventários, testamentos, terras e escrituras; Anais em PDF | [sim](bahia.md) |
 | CE | [Arquivo Público do Ceará](https://www.ce.gov.br/secult/2013/01/02/arquivo-publico/) | Inventários, sesmarias, câmaras, Guarda Nacional | [curto](ceara.md) |
