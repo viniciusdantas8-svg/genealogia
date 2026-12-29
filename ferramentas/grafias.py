@@ -1,22 +1,24 @@
 #!/usr/bin/env python3
-"""Lista as grafias prováveis de um nome em papel antigo e no índice.
+"""Sugere grafias de um nome para pesquisar em documentos e índices.
 
-O escrivão escrevia de ouvido, e a máquina erra por cima. O script troca o que
-costuma ser trocado (s e z, i e y, letra dobrada, ph e f, c e q...) e devolve:
-  1. as grafias com uma troca, da mais comum para a mais rara;
-  2. buscas com curinga, para sites que aceitam "?" (uma letra) e "*" (várias);
-  3. uma expressão regular que pega todas, para usar em buscar_texto.py.
+O programa ordena as trocas mais comuns, como s por z, i por y ou ph por f.
+Também gera consultas com os curingas ? e * e uma expressão regular para
+buscar_texto.py. Use --duas para combinar duas trocas no mesmo nome.
 
 Uso:
-  python3 grafias.py Menezes
-  python3 grafias.py Moraes --duas      (inclui duas trocas ao mesmo tempo)
+    python3 grafias.py Menezes
+    python3 grafias.py Moraes --duas
 """
+
+from __future__ import annotations
+
 import argparse
 import itertools
 import re
 import unicodedata
 
-# (pedaço, trocas). Vale a primeira linha que casar, então o mais longo vem antes.
+# (pedaço, trocas). Vale a primeira linha que casar, então o mais longo vem
+# antes.
 TROCAS = [
     (r"aens$|aes$|ais$", ["aes", "ais", "aens"]),
     (r"oens$|oes$|oez$", ["oes", "oens", "oez"]),
@@ -54,30 +56,48 @@ TROCAS = [
     (r"b", ["b", "v"]),
     (r"h", ["h", ""]),
 ]
-VOGAIS = tuple("aeiouy")  # antes delas o escrivão às vezes põe um H que não existe
+PADROES = tuple((re.compile(padrao), trocas) for padrao, trocas in TROCAS)
+VOGAIS = tuple(
+    "aeiouy"
+)  # antes delas o escrivão às vezes põe um H que não existe
 
 
-def limpo(texto):
+def limpo(texto: str) -> str:
     """Minúsculas e sem acento, mas guarda o ç para saber que tem som de s."""
     fora = []
     for letra in texto.lower():
         if letra == "ç":
             fora.append("ç")
             continue
-        fora += [c for c in unicodedata.normalize("NFD", letra) if not unicodedata.combining(c)]
+        fora += [
+            c
+            for c in unicodedata.normalize("NFD", letra)
+            if not unicodedata.combining(c)
+        ]
     return "".join(fora)
 
 
-def pedacos(nome):
+def pedacos(nome: str) -> list[tuple[str, list[str]]]:
     """Quebra o nome em pedaços: [(o que está escrito, [trocas])]."""
-    nome, i, saida = limpo(nome), 0, []
+    nome, i = limpo(nome), 0
+    saida: list[tuple[str, list[str]]] = []
     while i < len(nome):
-        for padrao, trocas in TROCAS:
-            m = re.compile(padrao).match(nome, i)
+        for padrao, trocas in PADROES:
+            m = padrao.match(nome, i)
             if m and m.group():
                 atual = "c" if m.group() == "ç" else m.group()
-                # letra dobrada no começo do nome quase não existe; H que cai (troca vazia) existe
-                saida.append((atual, [t for t in trocas if t != atual and (i or not t or t[:1] != t[1:2])]))
+                # letra dobrada no começo do nome quase não existe; H que
+                # cai (troca vazia) existe
+                saida.append(
+                    (
+                        atual,
+                        [
+                            t
+                            for t in trocas
+                            if t != atual and (i or not t or t[:1] != t[1:2])
+                        ],
+                    )
+                )
                 i = m.end()
                 break
         else:
@@ -86,26 +106,61 @@ def pedacos(nome):
     return saida
 
 
-def peso(pedaco):
-    """Quanto menor, mais comum é a troca: som de s, i e y, finais em es e ais."""
-    if pedaco in ("s", "ss", "z", "c", "es", "ez", "aes", "ais", "aens", "oes", "oens", "i", "y", "ph", "th"):
+def peso(pedaco: str) -> int:
+    """Atribui pesos menores às trocas mais comuns."""
+    if pedaco in (
+        "s",
+        "ss",
+        "z",
+        "c",
+        "es",
+        "ez",
+        "aes",
+        "ais",
+        "aens",
+        "oes",
+        "oens",
+        "i",
+        "y",
+        "ph",
+        "th",
+    ):
         return 0
     return 2 if pedaco in ("e", "o", "u") else 1
 
 
-def variantes(nome, duas=False):
+def variantes(nome: str, duas: bool = False) -> list[str]:
+    """Sugere grafias alternativas em ordem de prioridade para pesquisa.
+
+    Args:
+        nome: Nome ou sobrenome a pesquisar.
+        duas: Inclui combinações das trocas mais comuns em duas posições.
+
+    Returns:
+        Uma lista de grafias alternativas sem a forma original.
+    """
     p = pedacos(nome)
     base = [x for x, _ in p]
-    vistos, saida = {"".join(base)}, []
-    # Primeiro a troca mais comum de cada pedaço, depois a segunda mais comum...
+    vistos = {"".join(base)}
+    saida: list[str] = []
+    # Primeiro a troca mais comum de cada pedaço, depois a segunda mais
+    # comum...
     uma = sorted(
-        ((ordem, i, t) for i, (_, ts) in enumerate(p) for ordem, t in enumerate(ts)),
+        (
+            (ordem, i, t)
+            for i, (_, ts) in enumerate(p)
+            for ordem, t in enumerate(ts)
+        ),
         key=lambda x: (x[0] + peso(base[x[1]]), x[1]),
     )
     grupos = [[(i, t)] for _, i, t in uma]
     if duas:
         comuns = [(i, t) for ordem, i, t in uma if ordem == 0]
-        grupos += [list(par) for par in itertools.combinations(comuns, 2) if par[0][0] != par[1][0]]
+        grupos += [
+            list(par)
+            for par in itertools.combinations(comuns, 2)
+            if par[0][0] != par[1][0]
+        ]
     for grupo in grupos:
         novo = list(base)
         for i, t in grupo:
@@ -115,13 +170,16 @@ def variantes(nome, duas=False):
             vistos.add(novo)
             saida.append(novo)
     if base and base[0] in VOGAIS:
-        saida.append("h" + "".join(base))  # "Hermida" por "Ermida": é a mais rara, vai no fim
+        saida.append(
+            "h" + "".join(base)
+        )  # "Hermida" por "Ermida": é a mais rara, vai no fim
     return saida
 
 
-def curingas(nome):
+def curingas(nome: str) -> list[str]:
     """Uma busca por letra duvidosa. Mantém ao menos três letras certas."""
-    p, saida = pedacos(nome), []
+    p = pedacos(nome)
+    saida: list[str] = []
     for i, (atual, trocas) in enumerate(p):
         if not trocas or i == 0:
             continue
@@ -132,32 +190,54 @@ def curingas(nome):
     return saida
 
 
-def expressao(nome):
+def expressao(nome: str) -> str:
     """Pega o nome certo e qualquer mistura das trocas, em texto sem acento."""
     p = pedacos(nome)
     return ("h?" if p and p[0][0] in VOGAIS else "") + "".join(
-        re.escape(a) if not ts else "(?:" + "|".join(re.escape(x) for x in [a, *ts] if x) + ")" + ("?" if "" in ts else "")
+        re.escape(a)
+        if not ts
+        else "(?:"
+        + "|".join(re.escape(x) for x in [a, *ts] if x)
+        + ")"
+        + ("?" if "" in ts else "")
         for a, ts in p
     )
 
 
-def main():
+def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("nome", nargs="+", help="um ou mais nomes ou sobrenomes")
-    ap.add_argument("--duas", action="store_true", help="inclui duas trocas ao mesmo tempo")
-    ap.add_argument("--max", type=int, default=40, help="quantas grafias mostrar (padrão: 40)")
+    ap.add_argument(
+        "--duas", action="store_true", help="inclui duas trocas ao mesmo tempo"
+    )
+    ap.add_argument(
+        "--max",
+        type=int,
+        default=40,
+        help="quantas grafias mostrar (padrão: 40)",
+    )
     args = ap.parse_args()
     for nome in args.nome:
         v = variantes(nome, args.duas)
         print(f"\n{nome}")
-        print("  Grafias:  " + ", ".join(x.capitalize() for x in v[: args.max]) + (" ..." if len(v) > args.max else ""))
-        print("  Curinga:  " + ", ".join(x.capitalize() for x in curingas(nome)))
+        print(
+            "  Grafias:  "
+            + ", ".join(x.capitalize() for x in v[: args.max])
+            + (" ..." if len(v) > args.max else "")
+        )
+        print(
+            "  Curinga:  " + ", ".join(x.capitalize() for x in curingas(nome))
+        )
         print("  Regex:    " + expressao(nome))
-    print("\nTeste também: o sobrenome no lugar do nome, nome parecido no lugar do certo,")
+    print(
+        "\nTeste também: o sobrenome no lugar do nome, nome "
+        "parecido no lugar do certo,"
+    )
     print("com e sem 'de', 'da', 'dos', e só o primeiro nome com o dos pais.")
 
 
 if __name__ == "__main__":
     from saida import acentos
+
     acentos()
     main()
