@@ -5,6 +5,24 @@
 
 **Começo certo:** a [busca por local](https://memoria.bn.gov.br/hdb/uf.aspx). Se abrir na aba "Periódico", clique em "Local". Escolha o estado, todos os períodos, todos os jornais, e a frase entre aspas. Volta a contagem por jornal, sem pedir código. "Lista de ocorrências" dá ano e edição: já é uma linha do tempo.
 
+**Repita a mesma varredura trocando uma palavra no endereço.** A busca por local é um widget em JavaScript: para cada nome é preciso reabrir a aba, rolar a lista de siglas, clicar no estado, esperar o combo de período e só então digitar. Varrer dez nomes assim leva muitos minutos e quebra no meio. Depois da primeira busca, a página de resultados fica num endereço assim:
+
+```
+memoria.bn.gov.br/DocReader/docmulti.aspx?bib=%5Bcache%5Dhem06_NNNNNNNNNN.DocLstX&pesq=%22frase%22
+```
+
+O `bib=[cache]...DocLstX` é **o conjunto de jornais que você montou**, não a frase buscada. Então, para procurar o nome seguinte no mesmo acervo inteiro, troque só o que vem depois de `pesq=`, com as aspas escritas como `%22`. Nada de widget. O cache vale enquanto a sessão durar; se der erro, refaça a busca uma vez pelo formulário e pegue o `bib` novo. A lista vem ordenada pela contagem, da maior para a menor, 50 por página: se as 50 primeiras linhas estiverem todas em zero, o total é zero.
+
+**Meça a cobertura antes de acreditar num zero.** No mesmo acervo, procure o nome do **município** onde a pessoa viveu. Centenas ou milhares de ocorrências querem dizer que o acervo cobre a região, e aí o zero do nome é um zero de verdade. Pouco ou nada quer dizer que o zero não significa coisa alguma.
+
+**Teste a grafia de época do nome da pessoa, não só a do lugar.** Jornal do século XIX e começo do XX escrevia Ignacio, Jeronymo, Anna, Luiz, Thereza. A troca muda o resultado de verdade: numa varredura de 29/12/2026, um nome de batismo com *I* voltou 2 ocorrências, e o mesmo nome com *Ig*, no mesmo acervo e na mesma hora, voltou 7.
+
+**Cortar o sobrenome alarga, e às vezes é a diferença entre zero e achado.** Na mesma varredura, um nome completo de quatro palavras deu zero, e as duas primeiras palavras dele deram cinco ocorrências em cinco jornais. Vale sempre que o primeiro nome for raro. Em compensação traz homônimo: confira a cidade do jornal antes de comemorar, porque uma folha do outro lado do estado quase sempre é outra pessoa.
+
+**Exemplo inventado:** procurando a família Jatobá no distrito de Curió, a busca por local devolve "Bento Jatobá" = 0 em todos os jornais do estado. Antes de desistir, procure "Curió": se o distrito voltar 1.800 ocorrências no diário oficial, ele saía no jornal com frequência e o Bento, lavrador, é que nunca saiu. Conclusão firme, em vez de palpite. Depois tente "Bento Jatobá" cortado para "Bento", e a grafia de época do nome dele.
+
+**O que foi testado** (29/12/2026, sem login): a busca por local de um estado somou 989 jornais e 362.794 páginas. Seis nomes varridos trocando só o `pesq=` no endereço; o teste de cobertura com o nome do município voltou 2.018 ocorrências só no diário oficial do estado. **Quando engana:** a contagem é grátis, mas abrir a página cai no código de verificação — levante todas as contagens de uma sentada e deixe a leitura para quem pode digitar o código. Dica de [araujogbs](https://github.com/araujogbs).
+
 **O código de verificação** aparece ao abrir a página e volta depois de umas 15 ou 20. Quem digita é a pessoa.
 - Abra uma aba por jornal, a pessoa digita todos de uma vez, e só depois comece a ler.
 - Passe as páginas pela seta. Abrir pelo endereço pede código na hora.
