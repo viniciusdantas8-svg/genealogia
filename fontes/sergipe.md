@@ -98,6 +98,28 @@ Exemplo inventado: o índice diz que Bento Jatobá casou em Estância em 1932, m
 
 *Engana:* a coleção também pode errar, então confira com outro papel. O número de imagens pode mudar um pouco de um caminho para o outro. Testado em 29/12/2026 com um livro só, de casamentos de 1930 a 1934: o título dizia Estância, e a coleção, Simão Dias. Dica de [erickfs17-spec](https://github.com/erickfs17-spec), na issue [396](https://github.com/jotage0410/genealogia-brasil/issues/396).
 
+### Simão Dias: os casamentos estão em três pastas
+Na [coleção da igreja de Sergipe](https://www.familysearch.org/pt/search/collection/2177298), a mesma paróquia está dividida em "Simão Dias", "Santa Ana" e "Annápolis". Serve para não dar por perdido um livro que está na pasta vizinha.
+
+| Casamentos | Pasta |
+|---|---|
+| agosto de 1899 a março de 1904 | Santa Ana |
+| abril de 1904 a maio de 1905 | Simão Dias |
+| **junho de 1905 a junho de 1911** | **não achei em nenhuma das três** |
+| julho de 1911 a janeiro de 1929, em dois livros | Annápolis |
+| novembro de 1930 a fevereiro de 1937, em dois livros | Simão Dias |
+| fevereiro de 1937 a novembro de 1939 | Santa Ana |
+| novembro de 1939 a fevereiro de 1944 | Annápolis |
+| fevereiro de 1944 a outubro de 1946 | Santa Ana. O título diz 1956 |
+
+1. Entre na conta grátis, abra a coleção, vá às imagens e escolha Simão Dias. Aparecem as três pastas.
+2. Abra a pasta e o livro do ano.
+3. Olhe a tabela embaixo da imagem. Em muitos livros ela já traz os noivos e os pais.
+
+Exemplo inventado: o casamento de Bento Jatobá, em 1941, não está na pasta "Simão Dias", e sim em "Annápolis".
+
+*Engana* porque a tabela demora a carregar e pode vir vazia: aí, leia a página. Imagem fechada no começo não quer dizer livro todo fechado: no de 1911 a 1922 a primeira não abriu, mas outras abriram por link direto. No de 1937 a 1939, as imagens de 196 em diante estavam fechadas, e no de 1944, as de 301 em diante. Testado em 29/12/2026: lida a tabela dos livros de 1904-05 e de 1930 a 1946, no que abre. Os de 1899 e de 1911 a 1929 não foram lidos inteiros.
+
 ### Simão Dias: índice de batismos de 1900 a 1924
 O livro de índice da paróquia de Santa Ana está no FamilySearch, [grupo 004319636](https://www.familysearch.org/search/film/004319636), com 402 imagens. Dá o nome da criança, um dos pais, o livro, a folha e o termo. Serve para achar o ano e o termo sem folhear cada livro.
 
