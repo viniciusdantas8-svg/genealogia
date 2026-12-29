@@ -31,7 +31,7 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Os passo a passo com d
 | [Hemeroteca Digital Brasileira](https://memoria.bn.gov.br/hdb/uf.aspx), Biblioteca Nacional | Jornais históricos gaúchos (Porto Alegre, Rio Grande, Pelotas, Bagé, Santa Maria e interior, séculos 19 e 20) | Grátis no navegador; pede código de verificação ao abrir páginas | exige navegador e código; não testado aqui |
 
 ### APERS: achar o inventário e o testamento pelo sobrenome
-A [plataforma de busca](https://www.apers.rs.gov.br/pesquisa-acervo-plataforma-aap) é um índice, grátis e sem login. Ela dá o número do processo, a comarca e o município, que é o que se usa para pedir a cópia. Não mostra a imagem.
+A [plataforma de busca](https://www.apers.rs.gov.br/pesquisa-acervo-plataforma-aap) é um índice, grátis e sem login. Ela dá o número do processo, a comarca e o município, que é o que se usa para pedir a cópia. Parte dos papéis tem as [fotos na própria ficha](#apers-ver-as-imagens-da-habilitação-de-casamento).
 
 1. Em **Pesquisa Livre**, escreva só o sobrenome em **Busca por palavra** e deixe os anos em branco.
 2. No resultado, marque à esquerda, em **Espécies de Documentos**, `Processo judicial / Inventário` e `Processo judicial / Testamento`.
@@ -41,6 +41,21 @@ A [plataforma de busca](https://www.apers.rs.gov.br/pesquisa-acervo-plataforma-a
 Exemplo inventado: a busca por `Jatobá` traz o testamento de Bento Jatobá, com Simão Jatobá como testamenteiro. Os dois se conheciam; o parentesco, só o processo diz.
 
 *Engana* de quatro jeitos. A busca é por som e mistura sobrenomes parecidos. A comarca pode ser a da cidade vizinha: olhe também o município. Data `01/01` parece só preenchimento: conte com o ano. E o mesmo nome pode aparecer como morto e como inventariante, o que pode ser erro do índice. Testado em 28/12/2026.
+
+### APERS: ver as imagens da habilitação de casamento
+A mesma busca mostra as fotos de parte dos papéis, de graça e sem login. A habilitação é o processo que os noivos entregavam no cartório e pode trazer a certidão de nascimento dos dois, com pais e avós.
+
+1. Abra a [busca do APERS](https://buscadocumentos.apers.rs.gov.br/pesquisa-documentos). Em **Busca por palavra**, escreva `habilitação` e o sobrenome.
+2. O resultado vem separado por cartório, com o noivo, a noiva, o ano e o município. Clique na linha.
+3. Desça a ficha até **Arquivos disponíveis**. O número ao lado diz quantas fotos há. Logo acima fica o link do PDF com todas.
+4. Leia todas as folhas: certidões, autorização dos pais, testemunhas. Leia também o campo **Observação**, que pode dizer como o noivo assinava.
+5. A ficha não tem fotos? Anote cartório, ano e nomes e peça à Sala de Pesquisa. O e-mail e o telefone estão na página da busca.
+
+Exemplo inventado: a busca por `habilitação Jatobá` traz Bento Jatobá e Rita Curió, de 1911. Entre as folhas está o nascimento de Bento, com os quatro avós.
+
+*Engana* porque o arquivo não está todo no índice nem todo fotografado: zero não prova nada. A busca é por som e mistura sobrenomes. O dia `01/01` é só preenchimento. E há processos até os anos 1980, de gente que pode estar viva: esses não se pesquisam.
+
+Testado em 29/12/2026, no navegador: um sobrenome italiano trouxe 20 habilitações, de 1901 a 1980, em quatro cartórios, e a primeira ficha tinha 14 arquivos e o PDF. Em outra pesquisa do mesmo dia, as fotos traziam as certidões de nascimento dos noivos, com pais e avós. Dica de [Avila237](https://github.com/Avila237).
 
 ### Colonos chegados a Porto Alegre de 1857 a 1863
 O livro diz o dia da chegada e a colônia de destino. Tem um índice datilografado por sobrenome. A busca comum por nome pode não mostrar este livro, mas a busca por texto entra no filme: [comece por ela](#o-mesmo-filme-pela-busca-de-texto) e folheie se vier zero.
