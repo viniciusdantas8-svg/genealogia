@@ -104,6 +104,35 @@ class Busca(unittest.TestCase):
         rx = re.compile(buscar_texto.limpar_regex(r"curi[oó]\s+jatob[aá]"), re.I)
         self.assertTrue(rx.search(buscar_texto.limpar("Rita Curió   Jatobá")))
 
+    def test_le_arquivo_salvo_no_windows(self):
+        texto = "Bento Jatobá\nRita Curió\n"
+        do_windows = texto.replace("\n", "\r\n")
+        with tempfile.TemporaryDirectory() as t:
+            arquivo = Path(t) / "livro.txt"
+            for formato in ("utf-8", "utf-8-sig", "cp1252", "utf-16"):
+                arquivo.write_bytes(do_windows.encode(formato))
+                self.assertEqual(buscar_texto.ler_texto(arquivo), texto, formato)
+            arquivo.write_bytes(texto.encode("utf-8") + b"\xff")
+            self.assertIn("Rita Curió", buscar_texto.ler_texto(arquivo), "um pedaço estragado não muda o resto")
+            com_falhas = "Rita Curió \ufffd \ufffd \ufffd"  # o PDF já veio com letra perdida
+            arquivo.write_text(com_falhas, "utf-8")
+            self.assertEqual(buscar_texto.ler_texto(arquivo), com_falhas)
+
+    def test_lista_de_nomes_salva_no_windows(self):
+        with tempfile.TemporaryDirectory() as t:
+            livro, lista = Path(t) / "livro.txt", Path(t) / "sobrenomes.txt"
+            livro.write_text("o tenente Bento Jatobá casou", "utf-8")
+            for formato in ("utf-8-sig", "cp1252"):
+                lista.write_bytes("Jatobá\r\nCurió\r\n".encode(formato))
+                saida, velho = io.StringIO(), sys.argv
+                sys.argv = ["buscar_texto.py", str(livro), "--lista", str(lista)]
+                try:
+                    with contextlib.redirect_stdout(saida):
+                        buscar_texto.main()
+                finally:
+                    sys.argv = velho
+                self.assertIn("Jatobá: 1", saida.getvalue(), formato)
+
     def test_arquivo_inexistente_com_extensao_da_erro(self):
         with tempfile.TemporaryDirectory() as t:
             ok = Path(t) / "ok.txt"

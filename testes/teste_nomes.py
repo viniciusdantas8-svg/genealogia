@@ -278,6 +278,14 @@ class Aparece(Base):
     def test_tabela_diz_a_linha(self):
         self.assertIn("linha 2", self.partes("nome\tano\nGASPAR JATOBA\t1920\n", nome="indice.tsv")["QUEM DA LISTA APARECE"])
 
+    def test_indice_salvo_pelo_excel(self):
+        indice = self.casa / "indice.csv"
+        for formato in ("utf-8-sig", "cp1252"):
+            indice.write_bytes("nome;ano\r\nGaspar Jatobá;1920\r\n".encode(formato))
+            saida = self.nomes("texto", indice)
+            self.assertIn("QUEM DA LISTA APARECE", saida, formato)
+            self.assertIn("linha 2", saida, formato)
+
     def test_nome_novo_nos_papeis_antigos(self):
         (self.casa / "velho.txt").write_text("testemunha Tomé Imbuia", "utf-8")
         self.nomes("anotar", "Tomé Imbuia")

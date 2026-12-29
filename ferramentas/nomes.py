@@ -33,7 +33,7 @@ from collections import OrderedDict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from buscar_texto import paginas  # noqa: E402
+from buscar_texto import ler_texto, paginas  # noqa: E402
 from grafias import curingas, expressao, variantes  # noqa: E402
 import tabela_csv  # noqa: E402
 
@@ -883,7 +883,7 @@ def cmd_texto(args):
             sys.exit("Ninguém da lista com esse nome.")
     vistos = 0
     for arquivo in arquivos_de_texto(args.arquivos):
-        texto = arquivo.read_text("utf-8", errors="replace")
+        texto = ler_texto(arquivo)
         tabela = arquivo.suffix.lower() in (".tsv", ".csv")  # cada linha é um registro, cada coluna um nome
         folhas = [(n, re.sub(r"[\t;]", " | ", x)) for n, x in enumerate(texto.split("\n"), 1) if x.strip()] if tabela else paginas(texto)
         sinal = "linha" if tabela else "p."

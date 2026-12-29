@@ -22,6 +22,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from grafias import expressao  # noqa: E402
 
 
+def ler_texto(caminho):
+    """O texto de um arquivo, em UTF-8 ou nas letras do Windows, que o Excel e o Bloco de Notas às vezes usam."""
+    dados = Path(caminho).read_bytes()
+    try:
+        texto = dados.decode("utf-16" if dados[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
+    except UnicodeDecodeError:
+        texto = dados.decode("utf-8-sig", errors="replace")
+        perdidas = texto.count("\ufffd")
+        # Mais letra perdida do que acento certo: não é UTF-8. Um UTF-8 com um pedaço estragado fica como está
+        if perdidas > sum(c > "\x7f" for c in texto) - perdidas:
+            texto = dados.decode("cp1252", errors="replace")
+    return texto.replace("\r\n", "\n").replace("\r", "\n")
+
+
 def limpar(texto):
     texto = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", texto)  # palavra partida
     # letras separadas por um espaço só; dois espaços continuam separando palavras
@@ -84,7 +98,7 @@ def main():
             nomes.append(a)
     if args.lista:
         arquivos = [a for a in arquivos if a != args.lista]
-        nomes += [x.strip() for x in open(args.lista, encoding="utf-8") if x.strip() and not x.startswith("#")]
+        nomes += [x.strip() for x in ler_texto(args.lista).split("\n") if x.strip() and not x.startswith("#")]
     if not arquivos or not (nomes or args.regex):
         ap.error("diga ao menos um arquivo de texto (.txt, .md, .tsv ou .csv) e um nome")
 
@@ -96,7 +110,7 @@ def main():
         padroes[r] = re.compile(limpar_regex(r), re.I)
 
     for arquivo in arquivos:
-        texto = open(arquivo, encoding="utf-8", errors="replace").read()
+        texto = ler_texto(arquivo)
         letras = len(re.sub(r"\s", "", texto))
         print(f"\n=== {arquivo}: {len(paginas(texto))} páginas, {letras} letras")
         if letras < 50 * len(paginas(texto)):
