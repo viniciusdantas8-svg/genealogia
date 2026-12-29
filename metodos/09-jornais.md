@@ -195,6 +195,14 @@ A consulta do tribunal mostra partes, datas e se os autos foram eliminados. Veja
 **Quando engana:**
 - Depois de algumas buscas, aparece o aviso de assinatura. Pare aí, sem contornar.
 - A busca é por frase exata: nome cortado ou mal lido não aparece. Anúncio de missa em letra enfeitada quase nunca entra na leitura: zero não prova nada.
+- **E ela também inventa gente que não existe.** A busca varre o texto que o OCR cuspiu, numa fita corrida: ponto final, fim de parágrafo e **divisão de coluna** não existem para ela. Duas palavras em frases diferentes, ou em **colunas diferentes** da página, contam como a frase que você procurou. Isso derruba a busca quando alguma parte do nome é **palavra comum da língua** — Rosa, Campos, Flor, Neves, Santos, Cruz, Amor, Paz, Dias. A contagem enche, e nenhum resultado é gente.
+  Os quatro jeitos de enganar, todos vistos numa varredura só (exemplos reescritos com o nome inventado "Rosa Campos"):
+  1. **Fim de frase mais começo da seguinte:** "...colheu uma **rosa**. **Campos** inteiros foram queimados naquele ano."
+  2. **Duas colunas diferentes:** "...três dúzias de **rosa**s" no pé de uma coluna, e "**Campos** de futebol serão interditados" no alto da coluna ao lado. Esse é o pior, porque na tela as duas partes ficam longe uma da outra.
+  3. **Adjetivo ou substantivo mais sobrenome de outra pessoa:** "a **rosa** que **Campos** de Oliveira trouxe".
+  4. **OCR de letra ornamentada:** o nome de uma cidade, no cabeçalho enfeitado de um anúncio, lido como o nome procurado.
+  **Como se proteger:** abra **sempre** a imagem, porque nenhum desses se denuncia na lista; **olhe onde a marca verde caiu** — se as duas partes do nome estão em parágrafos ou colunas diferentes, é lixo, e isso se vê em dois segundos; quando o nome tem palavra comum, **busque sozinha a parte incomum** e leia a lista; e ponha no fim da fila o jornal de região que não tem nada a ver com a família.
+  **Testado em 29/12/2026**, com o código de verificação digitado por pessoa: de cinco ocorrências levantadas para um mesmo nome, **quatro eram isso** e a quinta era homônima de outra região, de geração muito mais velha. Nenhum parente. **Quando engana:** não conclua que o nome não existe no acervo — o avesso, logo acima, continua valendo. Falso positivo e falso negativo moram no mesmo acervo. Dica de [araujogbs](https://github.com/araujogbs).
 - Mesma página não é mesma nota.
 - No Estadão, os resultados de 1940 a 1945 vêm marcados "período de intervenção". A coluna de falecimentos de fim dos anos 1970 pode dizer só "deixa filhos, genros, noras", sem os nomes.
 
