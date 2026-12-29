@@ -10,7 +10,10 @@ Uso:
 
 Matrícula de pessoa viva é dado pessoal: não publique.
 """
-import datetime
+
+from __future__ import annotations
+
+import datetime as dt
 import re
 import sys
 
@@ -24,15 +27,32 @@ TIPOS = {
     "7": "outros atos (livro E)",
 }
 
-# Consulta pública do CNJ: endereço, telefone, data de criação e que cartório fechado ele recolheu.
-FICHA = "https://justicaaberta.cnj.jus.br/produtividade-serventia-extrajudicial/"
+# Consulta pública do CNJ: endereço, telefone, data de criação e que
+# cartório fechado ele recolheu.
+FICHA = (
+    "https://justicaaberta.cnj.jus.br/produtividade-serventia-extrajudicial/"
+)
 
 
-def digito(base30):
-    """Calcula os dois dígitos verificadores (módulo 11, Provimento 3/2009 e 63/2017 do CNJ)."""
+def digito(base30: str | int) -> str:
+    """Calcula os dois dígitos verificadores da matrícula civil.
+
+    Usa o módulo 11 dos Provimentos 3/2009 e 63/2017 do CNJ.
+
+    Args:
+        base30: Base da matrícula, com ou sem pontuação.
+
+    Returns:
+        Dois dígitos em texto, preservando o zero inicial.
+
+    Raises:
+        ValueError: A base não contém exatamente 30 algarismos.
+    """
     b = re.sub(r"\D", "", str(base30))
     if len(b) != 30:
-        raise ValueError(f"a base da matrícula tem 30 números; aqui há {len(b)}")
+        raise ValueError(
+            f"a base da matrícula tem 30 números; aqui há {len(b)}"
+        )
     r1 = sum(int(b[i]) * ((i + 2) % 11) for i in range(30)) % 11
     d1 = 1 if r1 == 10 else r1
     s31 = b + str(d1)
@@ -41,7 +61,7 @@ def digito(base30):
     return f"{d1}{d2}"
 
 
-def conferir(matricula):
+def conferir(matricula: str | int) -> tuple[bool, str]:
     """Devolve (certo?, dígito esperado) para uma matrícula de 32 números."""
     n = re.sub(r"\D", "", str(matricula))
     if len(n) != 32:
@@ -50,23 +70,50 @@ def conferir(matricula):
     return n[30:] == esperado, esperado
 
 
-def ler(matricula):
+def ler(matricula: str) -> dict[str, str]:
+    """Separa os campos da matrícula de registro civil.
+
+    Args:
+        matricula: Número completo, com ou sem pontuação.
+
+    Returns:
+        Campos identificados e avisos sobre o ano e os dígitos.
+
+    Raises:
+        ValueError: Tamanho, código de registro ou tipo de livro inválido.
+    """
     n = re.sub(r"\D", "", matricula)
     if len(n) != 32:
         raise ValueError(f"a matrícula tem 32 números; aqui há {len(n)}")
     if n[8:10] != "55":
-        raise ValueError("os números 9 e 10 deviam ser 55 (registro civil); confira se copiou certo")
+        raise ValueError(
+            "os números 9 e 10 deviam ser 55 (registro civil); "
+            "confira se copiou certo"
+        )
     if n[14] not in TIPOS:
         raise ValueError(f"tipo de livro desconhecido: {n[14]}")
     ano = int(n[10:14])
-    hoje = datetime.date.today().year
-    ano_txt = n[10:14] if 1874 <= ano <= hoje + 1 else f"{n[10:14]} (fora do comum para registro civil; confira)"
+    hoje = dt.date.today().year
+    ano_txt = (
+        n[10:14]
+        if 1874 <= ano <= hoje + 1
+        else f"{n[10:14]} (fora do comum para registro civil; confira)"
+    )
     certo, esperado = conferir(n)
-    dv_txt = f"{n[30:]} (certo)" if certo else f"{n[30:]} (não bate; o certo seria {esperado})"
+    dv_txt = (
+        f"{n[30:]} (certo)"
+        if certo
+        else f"{n[30:]} (não bate; o certo seria {esperado})"
+    )
     return {
         "cartório (código nacional)": n[:6],
         "ficha do cartório": FICHA + n[:6],
-        "acervo": "do próprio cartório" if n[6:8] == "01" else f"{n[6:8]}, de cartório incorporado (veja \"Acervos recolhidos\" na ficha)",
+        "acervo": "do próprio cartório"
+        if n[6:8] == "01"
+        else (
+            f'{n[6:8]}, de cartório incorporado (veja "Acervos '
+            'recolhidos" na ficha)'
+        ),
         "ano do registro": ano_txt,
         "tipo": TIPOS[n[14]],
         "livro": str(int(n[15:20])),
@@ -78,6 +125,7 @@ def ler(matricula):
 
 if __name__ == "__main__":
     from saida import acentos
+
     acentos()
     if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
         sys.exit(__doc__)
