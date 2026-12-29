@@ -109,6 +109,7 @@ body[data-modo=mapa] .legenda{background:#fff;border:1px solid #9fb3d9;border-ra
 @media (max-width:1599px){body[data-modo=mapa] #bPistas .lg{display:none}body[data-modo=mapa] #bPistas .cu{display:inline}}
 @media (min-width:1181px) and (max-width:1439px){.mRamos{display:none}.mSel{display:block}.mSel select{max-width:150px}#bPistas .lg{display:none}#bPistas .cu{display:inline}}
 @media (max-width:1360px) and (min-width:760px){.mFala{top:130px}}
+@media (max-width:1560px) and (min-width:760px){body.recortes .mFala{top:130px}}
 @media (max-width:1180px){#palcoMapa{--mm:122px}.mPlay span{display:none}.mVai b{font-size:20px}}
 @media (max-width:759px){
   #palcoMapa{--mm:0px}

@@ -61,6 +61,34 @@ class OutraArvore(Base):
         self.assertEqual(self.link(None), (None, []))
 
 
+class MeioIrmao(Base):
+    """O outro lado de um meio-irmão vai na ficha dele, em `outro_lado`. A página usa isso para mostrar a família dele."""
+    def setUp(self):
+        super().setUp()
+        meio = {'nome': 'Davi Imbuia Cedro', 'sexo': 'M', 'vivo': True, 'lado': 'mae', 'par': 'Hugo Cedro', 'outro_lado': [
+            {'pos': 2, 'nome': 'Hugo Cedro', 'sexo': 'M', 'vivo': True, 'nota': 'Mora em Pelotas.'},
+            {'pos': 4, 'nome': 'Abel Cedro', 'sexo': 'M', 'anos': '1925 a 1990', 'nota': 'Era ferreiro.'},
+            {'pos': 5, 'nome': 'Rute Peroba', 'sexo': 'F', 'vivo': True},
+            {'nome': 'Sem posição'}, {'pos': 1, 'nome': 'Posição que não vale'}, 'texto solto']}
+        self.grava(pessoas={'pessoas': [
+            {'pos': 1, 'nome': 'Rita Imbuia Jatobá', 'sexo': 'F', 'vivo': True, 'irmaos': [meio]},
+            {'pos': 3, 'nome': 'Joana Imbuia', 'sexo': 'F', 'vivo': True}]})
+
+    def test_o_outro_lado_chega_na_pagina(self):
+        _, d, _, _ = self.monta()
+        lado = d['pessoas'][0]['irmaos'][0]['outro_lado']
+        self.assertEqual([(x['pos'], x['nome'], x['vivo']) for x in lado], [(2, 'Hugo Cedro', True), (4, 'Abel Cedro', False), (5, 'Rute Peroba', True)])
+        self.assertNotIn('nota', lado[0])  # de quem está vivo, só o nome e o sexo
+        self.assertEqual(lado[1]['nota'], 'Era ferreiro.')
+
+    def test_sem_vivos_tira_os_nomes_do_outro_lado(self):
+        pagina, d, _, _ = self.monta(sem_vivos=True)
+        lado = d['pessoas'][0]['irmaos'][0]['outro_lado']
+        self.assertEqual([(x['pos'], x['nome']) for x in lado], [(2, 'Pessoa viva'), (4, 'Abel Cedro'), (5, 'Pessoa viva')])
+        for nome in ('Hugo', 'Rute', 'Davi', 'Pelotas'):
+            self.assertNotIn(nome, pagina)
+
+
 class Exemplo(Base):
     def setUp(self):
         super().setUp()

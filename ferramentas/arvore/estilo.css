@@ -32,6 +32,8 @@ kbd{font:inherit;font-size:.82em;color:var(--cinza)}
 .topo h1 button{font:inherit;color:inherit;display:block;max-width:100%;white-space:nowrap}
 .topo h1.duas button{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .topo-acoes{display:flex;gap:8px}
+#sRecorte{max-width:190px;color:var(--azul);cursor:pointer}
+.rotDesc{font-size:10.5px;fill:var(--cinza);paint-order:stroke;stroke:var(--papel);stroke-width:5px;stroke-linejoin:round}
 .bt{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 13px;background:#fff;border:1px solid var(--azul);border-radius:4px;color:var(--azul);font-size:15px;white-space:nowrap}
 .bt svg,.zoom svg,.busca-topo svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .bt:hover{background:#eef3fc}
@@ -394,6 +396,10 @@ dialog::backdrop{background:#17336fb8}
 @media (max-width:759px){.histA h3{font-size:30px}.histA .pessoa{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 9px}.histA .pessoa small{grid-column:2}.indiceH button{grid-template-columns:1fr}.indiceH b{font-size:19px}.textoH{font-size:17px}.capH{font-size:22px;margin-top:32px}.capH .mg{font-size:16px;line-height:1.5}.papeisH button{width:calc(50% - 9px)}.papeisH img{height:104px}.contaH td{font-size:20px}}
 
 @media (max-width:1360px) and (min-width:760px){.controles{top:64px;left:22px}.quadro{top:112px}.legenda:not(.baixo){top:112px}}
+/* com a caixa de escolher o lado, os botões do alto ocupam mais: os controles descem para a segunda linha mais cedo */
+@media (max-width:1560px) and (min-width:760px){body.recortes .controles{top:64px;left:22px}body.recortes .quadro{top:112px}body.recortes .legenda:not(.baixo){top:112px}}
+/* no celular, a caixa encolhe e o botão dos vivos fica só com o olho, para sobrar lugar para o título */
+@media (max-width:759px){#sRecorte{max-width:128px;padding:0 6px;text-overflow:ellipsis}body.recortes #bVivos span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media (max-width:1180px){.folha{--m:92px}.vtexto{display:block}.trans{border:0;padding:0;margin-bottom:22px}.semf .vtexto{max-width:640px;margin:0 auto;width:100%}
   .dtx,.tres{grid-template-columns:1fr 1fr}}
 @media (max-width:759px){

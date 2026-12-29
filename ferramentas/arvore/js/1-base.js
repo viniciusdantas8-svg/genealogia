@@ -2,7 +2,65 @@
 /* Dados, nomes, níveis e parentesco. Tudo que aparece na tela passa por T() ou nome(). */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const D = JSON.parse($('#dados').textContent);
+const guarda = {
+  le(k) { try { return localStorage.getItem('nossa-familia:' + k); } catch { return null; } },
+  poe(k, v) { try { localStorage.setItem('nossa-familia:' + k, v); } catch { /* sem lugar para guardar: segue sem lembrar */ } }
+};
+/* Recorte: a família inteira, ou só o lado do pai (2) ou da mãe (3). No recorte, o pai ou a mãe passa a ser a posição 1,
+   e todos os que estão acima ganham a posição que teriam na árvore dele ou dela. Quem é do outro lado fica de fora. */
+const INTEIRA = JSON.parse($('#dados').textContent);
+/* Há ainda a família de um meio-irmão da posição 1: ele embaixo, o pai ou a mãe que os dois têm em comum com tudo o que está acima,
+   e o outro lado dele, que vem em `outro_lado` na ficha do irmão. A escolha é "2", "3" ou "i" e o número do irmão na lista. */
+const IRMAOS_R = (INTEIRA.pessoas.find(p => p.pos === 1)?.irmaos || []).map((x, i) => ({ x, i })).filter(({ x }) => (x.lado === 'pai' || x.lado === 'mae') && x.outro_lado?.length);
+const RECORTES = [...[2, 3].filter(r => INTEIRA.pessoas.some(p => p.pos === r) && INTEIRA.pessoas.some(p => p.pos >> 1 === r)).map(String), ...IRMAOS_R.map(q => 'i' + q.i)];
+const RECORTE = RECORTES.includes(guarda.le('recorte')) ? guarda.le('recorte') : '';
+function recorta(d, r) {
+  const g = q => 32 - Math.clz32(q), gr = g(r), novo = q => { const n = g(q) - gr; return n >= 0 && q >> n === r ? q - (r << n) + (1 << n) : 0; };
+  const pes = d.pessoas.filter(p => novo(p.pos)).map(p => {
+    const x = { ...p, pos: novo(p.pos) };
+    if (x.passo) x.passo = { ...x.passo, filho_pos: novo(x.passo.filho_pos) || 1 };
+    if (x.mesmo_que && !(x.mesmo_que = novo(x.mesmo_que))) delete x.mesmo_que;
+    return x;
+  });
+  // os filhos da pessoa de baixo: quem era a posição 1 e os irmãos dela, menos os que são só do outro lado. `par` diz com quem ela teve cada um
+  const raiz = pes.find(p => p.pos === 1), filho = d.pessoas.find(p => p.pos === 1), outro = r === 2 ? 'mae' : 'pai', par = d.pessoas.find(p => p.pos === (r ^ 1))?.nome;
+  if (raiz && filho) {
+    const so = x => { const y = { nome: x.nome, sexo: x.sexo, vivo: x.vivo, anos: x.anos, nivel: x.nivel }, c = x.lado ? x.par : par; if (c) y.par = c; return y; };
+    raiz.filhos = [so(filho), ...(filho.irmaos || []).filter(x => x.lado !== outro).map(so)]; delete raiz.pares; delete raiz.passo;
+  }
+  // histórias: ficam as que falam de alguém deste lado. Os papéis citados nelas ficam também
+  const hist = (d.historias || []).map(h => ({ ...h, liga: (h.liga || []).map(novo).filter(Boolean), quem: (h.quem || []).map(([q, t]) => [novo(q), t]).filter(x => x[0]) })).filter(h => h.liga.length || h.quem.length), texto = JSON.stringify(hist);
+  const docs = d.documentos.map(x => ({ ...x, papeis: (x.papeis || []).map(y => ({ ...y, pos: novo(y.pos) })).filter(y => y.pos) })).filter(x => x.papeis.length || texto.includes(`[[${x.slug}|`) || texto.includes(`"${x.slug}"`));
+  const tem = new Set(docs.map(x => x.slug)), desc = (d.descartados || []).filter(x => (x.docs || []).some(k => tem.has(k)));
+  const sobre = n => String(n || '').trim().split(/\s+/).pop(), ramos = {};
+  // o nome de cada ramo: o sobrenome do avô ou da avó; na avó, o do pai dela, se já se sabe quem é
+  for (const q of [4, 5, 6, 7]) { const v = (r << 2) + q - 4, a = d.pessoas.find(p => p.pos === v), pai = d.pessoas.find(p => p.pos === 2 * v), n = sobre((a && (a.sexo ? a.sexo === 'F' : v % 2) && pai || a)?.nome); if (n) ramos[q] = { nome: n }; }
+  const curtos = {}; for (const [k, v] of Object.entries(d.familia?.nomes_curtos || {})) if (novo(+k)) curtos[novo(+k)] = v;
+  const titulo = d.familia?.lados?.[r === 2 ? 'pai' : 'mae'] || `${d.familia?.titulo || 'Nossa família'}: lado ${r === 2 ? 'do pai' : 'da mãe'}`;
+  return { ...d, pessoas: pes, documentos: docs, historias: hist, descartados: desc, familia: { ...d.familia, titulo, ramos, nomes_curtos: curtos, fora: (d.familia?.fora || []).map(novo).filter(Boolean) } };
+}
+function doIrmao(d, i) {
+  const g = q => 32 - Math.clz32(q), um = d.pessoas.find(p => p.pos === 1), x = um.irmaos[i], s = x.lado === 'mae' ? 3 : 2, o = s ^ 1, lado = q => q >> (g(q) - 2), fica = q => q > 1 && lado(q) === s;
+  // quem vem pronto do monta.py tem a ficha inteira; quem vem de `outro_lado` só traz o nome, os anos e uma nota
+  const ficha = (y, pos) => y.vivo ? { pos, nome: y.nome, sexo: y.sexo, vivo: true, nivel: 'certo' }
+    : { pos, nome: y.nome, sexo: y.sexo, vivo: false, nivel: y.nivel || 'familia', titulo: null, outros_nomes: [], id: null, nasc: null, morte: null, anos: y.anos || null, historia: y.nota ? [y.nota] : [], fatos: [], irmaos: [], pares: [], irmaos_e_filhos: [], duvidas: [], alerta: null, ...(pos > 1 ? { passo: { filho_pos: pos >> 1, por_que: 'Está assim na memória da família.', contra: null, falta: 'Um papel que diga o parentesco.', docs: [] } } : {}) };
+  const novos = x.outro_lado.filter(y => Number.isInteger(y.pos) && y.pos > 1 && lado(y.pos) === o && y.nome).map(y => ficha(y, y.pos));
+  // os irmãos dele: quem era a posição 1 e os outros filhos do pai ou da mãe em comum. Com outro pai ou outra mãe, é meio-irmão
+  const par = d.pessoas.find(p => p.pos === o)?.nome, so = y => ({ nome: y.nome, sexo: y.sexo, vivo: y.vivo, anos: y.anos, nivel: y.nivel || 'certo' });
+  const meio = (y, c) => c === x.par ? so(y) : { ...so(y), lado: x.lado, ...(c ? { par: c } : {}) };
+  const raiz = { ...ficha(x, 1), irmaos: [meio(um, par), ...um.irmaos.filter((y, j) => j !== i && (!y.lado || y.lado === x.lado)).map(y => meio(y, y.lado ? y.par : par))] };
+  // no pai ou na mãe em comum, o par dele vira o casal: sai da lista de pares, e entra quem era o casal na família inteira
+  const outroPar = d.pessoas.find(p => p.pos === o), casal = p => p.pos !== s || p.vivo ? p : { ...p, pares: [...(p.pares || []).filter(y => y.nome !== x.par), ...(outroPar && !(p.pares || []).some(y => y.nome === outroPar.nome) ? [{ nome: outroPar.nome, sexo: outroPar.sexo, vivo: outroPar.vivo, nivel: 'certo' }] : [])] };
+  const pes = [raiz, ...d.pessoas.filter(p => fica(p.pos)).map(casal), ...novos.filter(n => !d.pessoas.some(p => fica(p.pos) && p.pos === n.pos))].sort((a, b) => a.pos - b.pos);
+  const hist = (d.historias || []).map(h => ({ ...h, liga: (h.liga || []).filter(fica), quem: (h.quem || []).filter(q => fica(q[0])) })).filter(h => h.liga.length || h.quem.length), texto = JSON.stringify(hist);
+  const docs = d.documentos.map(y => ({ ...y, papeis: (y.papeis || []).filter(z => fica(z.pos)) })).filter(y => y.papeis.length || texto.includes(`[[${y.slug}|`) || texto.includes(`"${y.slug}"`));
+  const tem = new Set(docs.map(y => y.slug)), desc = (d.descartados || []).filter(y => (y.docs || []).some(k => tem.has(k)));
+  const sobre = n => String(n || '').trim().split(/\s+/).pop(), ramos = {};
+  for (const q of [4, 5, 6, 7]) { const n = q >> 1 === s ? d.familia?.ramos?.[q]?.nome : sobre((novos.find(y => y.pos === q) || novos.find(y => y.pos === o))?.nome); if (n) ramos[q] = { nome: n }; }
+  const curtos = Object.fromEntries(Object.entries(d.familia?.nomes_curtos || {}).filter(([k]) => fica(+k)));
+  return { ...d, pessoas: pes, documentos: docs, historias: hist, descartados: desc, familia: { ...d.familia, titulo: `Família de ${x.nome}`, ramos, nomes_curtos: curtos, fora: (d.familia?.fora || []).filter(fica) } };
+}
+const D = RECORTE ? (RECORTE[0] === 'i' ? doIrmao(INTEIRA, +RECORTE.slice(1)) : recorta(INTEIRA, +RECORTE)) : INTEIRA;
 const PES = new Map(D.pessoas.map(p => [p.pos, p]));
 const DOCS = new Map(D.documentos.map(d => [d.slug, d]));
 const LUG = new Map(D.lugares.map(l => [l.slug, l]));
@@ -12,11 +70,6 @@ const FORA = new Set(FAM.fora); // posições que a família escolheu não pesqu
 const ESCONDIDO = 'Pessoa viva';
 const calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const celular = () => innerWidth < 760;
-
-const guarda = {
-  le(k) { try { return localStorage.getItem('nossa-familia:' + k); } catch { return null; } },
-  poe(k, v) { try { localStorage.setItem('nossa-familia:' + k, v); } catch { /* sem lugar para guardar: segue sem lembrar */ } }
-};
 
 const estado = {
   aba: 'arvore',
@@ -57,7 +110,8 @@ const TROCAS = (() => {
   const L = '\\p{L}', vivos = new Map(), mortos = new Set(), rx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), lig = /^(d[aeo]s?|e)$/;
   const lim = x => new RegExp(`(?<!${L})${x}(?!${L})`, 'gu');
   const poe = x => { if (!x?.nome) return; if (x.vivo) vivos.set(x.nome, x.sexo); else [x.nome, ...(x.outros_nomes || [])].forEach(n => mortos.add(n)); };
-  for (const p of D.pessoas) { poe(p); for (const x of [...(p.irmaos || []), ...(p.pares || []), ...(p.irmaos_e_filhos || []), ...(p.conjuge || []), ...(p.filhos || [])]) { poe(x); [...(x.filhos || []), ...(x.irmaos || [])].forEach(poe); } }
+  // sempre a família inteira: num recorte, o nome de quem ficou de fora ainda pode aparecer em cima dos filhos, dizendo com quem a pessoa os teve
+  for (const p of INTEIRA.pessoas) { poe(p); for (const x of [...(p.irmaos || []), ...(p.pares || []), ...(p.irmaos_e_filhos || []), ...(p.conjuge || []), ...(p.filhos || [])]) { poe(x); [...(x.filhos || []), ...(x.irmaos || []), ...(x.outro_lado || [])].forEach(poe); } }
   const lugares = D.lugares.flatMap(l => [l.nome, l.regiao]).filter(Boolean); // uma cidade pode ter nome de gente
   const primeiros = new Set([...[...mortos].map(n => n.split(' ')[0]), ...lugares.filter(n => !n.includes(' '))]), resto = n => n.split(' ').slice(1).filter(w => !lig.test(w)).map(rx), todos = [...new Set([...vivos.keys()].flatMap(resto))].join('|');
   const art = '(?:([OAoa]|[dn][oa]|pel[oa]|ao|à) )?', r = [];

@@ -13,10 +13,17 @@ const paresDe = pos => VIVOS.has(pos) ? [] : (PES.get(pos)?.pares || []).map((x,
 /* Cônjuge e filhos da pessoa 1: ela à direita dos cônjuges, os filhos na linha de baixo */
 const descendentes = () => [['conjuge', 'c'], ['filhos', 'f']].flatMap(([campo, letra]) => (PES.get(1)?.[campo] || []).map((x, n) => ({ ...x, i: letra + n, pos: 1, desc: campo })));
 const relDesc = x => x.desc === 'filhos' ? (x.sexo === 'F' ? 'Filha' : 'Filho') : x.sexo === 'F' ? 'Esposa' : 'Marido';
+/* Filhos de mais de um casamento (campo `par` em cada filho): um grupo por casamento, cada um com a sua linha e, em cima dela, com quem foi */
+const gruposDesc = f => { const m = new Map(); for (const x of f) { const k = x.par || ''; if (!m.has(k)) m.set(k, []); m.get(k).push(x); } return m.size > 1 ? [...m] : null; };
+const rotDesc = k => k ? troca('com ' + k) : '';
 function lugaresDesc(w) {
-  const l = descendentes(), c = l.filter(x => x.desc === 'conjuge'), f = l.filter(x => x.desc === 'filhos'), meio = c.length ? -(w / 2 + VAO / 2) : 0;
-  return [...c.map((x, n) => ({ x, cx: -(w / 2 + (n + 1) * VAO + n * CX + CX / 2), y: -CY, h: CY, w: CX })),
-    ...f.map((x, i) => ({ x, cx: meio + (i - (f.length - 1) / 2) * (IL + IC), y: SOBE, h: CY, w: IL }))];
+  const l = descendentes(), c = l.filter(x => x.desc === 'conjuge'), f = l.filter(x => x.desc === 'filhos'), meio = c.length ? -(w / 2 + VAO / 2) : 0, gs = c.length ? null : gruposDesc(f);
+  let fl = f.map((x, i) => ({ x, cx: meio + (i - (f.length - 1) / 2) * (IL + IC), y: SOBE, h: CY, w: IL }));
+  if (gs) {
+    const ws = gs.map(([k, xs]) => Math.max(xs.length * (IL + IC) - IC, rotDesc(k).length * 5.6 + 8)); let x0 = -(ws.reduce((a, b) => a + b, 0) + (gs.length - 1) * GVAO) / 2; fl = [];
+    gs.forEach(([k, xs], n) => { const mx = x0 + ws[n] / 2; xs.forEach((x, i) => fl.push({ x, cx: mx + (i - (xs.length - 1) / 2) * (IL + IC), y: SOBE, h: CY, w: IL, mx, rot: rotDesc(k) })); x0 += ws[n] + GVAO; });
+  }
+  return [...c.map((x, n) => ({ x, cx: -(w / 2 + (n + 1) * VAO + n * CX + CX / 2), y: -CY, h: CY, w: CX })), ...fl];
 }
 /* Quanto os cônjuges e os filhos passam do cartão da pessoa 1, para cada lado */
 function sobraDesc(w) {
@@ -26,7 +33,11 @@ function sobraDesc(w) {
 function desenhaDesc(g, z) {
   const r = lugaresDesc(z.w), c = r.filter(q => q.x.desc === 'conjuge'), f = r.filter(q => q.x.desc === 'filhos'), y = -CY / 2;
   if (c.length) g.append(S('path', { class: 'trave', d: `M${n2(c[c.length - 1].cx + CX / 2)} ${y}H${n2(-z.w / 2)}` }));
-  if (f.length) {
+  if (f.length && f[0].mx !== undefined) { // um grupo por casamento
+    const ym = SOBE - BARRA, yt = 14, ms = [...new Set(f.map(q => q.mx))];
+    g.append(S('path', { class: 'trave', d: `M0 0V${yt}M${n2(Math.min(0, ...ms))} ${yt}H${n2(Math.max(0, ...ms))}` + ms.map(m => { const xs = f.filter(q => q.mx === m).map(q => q.cx); return `M${n2(m)} ${yt}V${ym}M${n2(Math.min(m, ...xs))} ${ym}H${n2(Math.max(m, ...xs))}` + xs.map(x => `M${n2(x)} ${ym}V${SOBE}`).join(''); }).join('') }));
+    for (const m of ms) { const t = f.find(q => q.mx === m).rot; if (t) g.append(S('text', { class: 'rotDesc', x: n2(m), y: ym - 13, 'text-anchor': 'middle' }, t)); }
+  } else if (f.length) {
     const meio = c.length ? -(z.w / 2 + VAO / 2) : 0, ym = SOBE - BARRA, xs = f.map(q => q.cx);
     g.append(S('path', { class: 'trave', d: `M${n2(meio)} ${c.length ? y : 0}V${ym}M${n2(Math.min(meio, ...xs))} ${ym}H${n2(Math.max(meio, ...xs))}` + xs.map(x => `M${n2(x)} ${ym}V${SOBE}`).join('') }));
   }

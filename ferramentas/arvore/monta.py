@@ -183,8 +183,10 @@ def parente(x, geracao, hoje, tratados):
     for k, g in (('filhos', geracao - 1), ('irmaos', geracao)):
         if x.get(k):
             x[k] = [parente(y, g, hoje, tratados) for y in lista(x[k]) if isinstance(y, dict) and y.get('nome')]
+    if x.get('outro_lado'):  # o outro pai ou a outra mãe de um meio-irmão, e quem vem acima: cada um com a posição na árvore do irmão
+        x['outro_lado'] = [parente(y, geracao + ger(y['pos']) - 1, hoje, tratados) for y in lista(x['outro_lado']) if isinstance(y, dict) and y.get('nome') and isinstance(y.get('pos'), int) and y['pos'] > 1]
     if vivo:
-        x = {k: x[k] for k in ('nome', 'sexo', 'rel', 'relacao', 'lado', 'par', 'nivel', 'filhos', 'irmaos') if x.get(k)}
+        x = {k: x[k] for k in ('nome', 'sexo', 'rel', 'relacao', 'lado', 'par', 'nivel', 'filhos', 'irmaos', 'pos', 'outro_lado') if x.get(k)}
     x['vivo'] = vivo
     return x
 
@@ -401,6 +403,8 @@ def monta(dados, fotos, sem_vivos=False, hoje=None):
             anota(y)
         for y in x.get('irmaos') or []:
             anota(y)
+        for y in x.get('outro_lado') or []:
+            anota(y)
 
     def dos_lados(p, campos):
         """Irmãos, pares e outros parentes da ficha, já sem o que não se mostra de quem está vivo."""
@@ -587,6 +591,11 @@ def monta(dados, fotos, sem_vivos=False, hoje=None):
     familia = {'titulo': str(bf.get('titulo') or 'Nossa família'), 'ramos': {r: {'nome': n} for r, n in ramos.items()}, 'fora': sorted(fora),
                'nomes_curtos': {k: str(v) for k, v in curtos.items() if str(k).isdigit() and int(k) not in vivos},
                'outra_arvore': outra_arvore(bf.get('outra_arvore'), sem_vivos, avisos), 'sem_vivos': bool(sem_vivos), 'feita': datetime.date.today().strftime('%d/%m/%Y')}
+    # o título de quando a página mostra um lado só
+    lados = bf.get('lados') if isinstance(bf.get('lados'), dict) else {}
+    lados = {k: str(lados[k]) for k in ('pai', 'mae') if lados.get(k)}
+    if lados:
+        familia['lados'] = lados
     descartados = fichas(bp, 'descartados', 'pessoas.json', avisos)
 
     # fotos
@@ -672,11 +681,11 @@ def tira_vivos(esc, pessoas, docs, historias, arqs, avisos):
     def parentes(l):
         r = []
         for x in l:
-            y = {k: v if k in ('nome', 'outros_nomes', 'filhos', 'irmaos', 'par') else esc.tudo(v, ('docs', 'hist')) for k, v in x.items()}
+            y = {k: v if k in ('nome', 'outros_nomes', 'filhos', 'irmaos', 'par', 'outro_lado', 'pos') else esc.tudo(v, ('docs', 'hist')) for k, v in x.items()}
             y['nome'] = ESCONDIDO if x['vivo'] else x['nome']
             if y.get('par') in esc.vivos:
                 y['par'] = ESCONDIDO
-            for k in ('filhos', 'irmaos'):
+            for k in ('filhos', 'irmaos', 'outro_lado'):
                 if x.get(k):
                     y[k] = parentes(x[k])
             r.append(y)

@@ -263,6 +263,36 @@ Opcional. Sem ele, valem os padrões.
 - `nomes_curtos`: um nome menor, para quando o espaço é pouco.
 - `outra_arvore`: um botão no alto que abre outra página da mesma pasta. Veja abaixo.
 
+### Família inteira ou um lado só
+
+No alto da página há uma caixa de escolha: **Família inteira**, **Só o lado do pai** ou **Só o lado da mãe**. Ela aparece sozinha, quando o pai ou a mãe da posição 1 tem pelo menos um dos pais na árvore. A escolha fica guardada no navegador.
+
+No lado da mãe, por exemplo:
+
+- ela passa a ser a pessoa de baixo, e os graus (pais, avós, bisavós) são contados a partir dela;
+- os filhos dela ficam na linha seguinte. Se teve filhos com mais de uma pessoa, cada casamento ganha a sua linha, com "com Fulano" em cima. Meio-irmão que é só do lado do pai fica de fora;
+- ninguém do lado do pai aparece: nem na árvore, nem nas datas, nem no mapa, nem nos documentos;
+- ficam as histórias que têm alguém deste lado em `quem` ou em `liga`, com os papéis que elas citam. Uma história que junta os dois lados aparece nos dois, com o texto inteiro.
+
+**A família de um meio-irmão.** Quem está na posição 1 tem um irmão só por parte de mãe (ou só de pai)? Ponha na ficha dele, em `irmaos`, o outro lado dele: o pai e os avós que não são da posição 1. Cada um leva a posição que teria na árvore do irmão (2 é o pai dele, 3 a mãe, 4 e 5 os pais do pai, e assim por diante). A caixa ganha a opção **Família de (nome do irmão)**: ele embaixo, o lado em comum como já estava, e o outro lado dele ao lado.
+
+```json
+{ "nome": "Davi Sabiá Cedro", "sexo": "M", "vivo": true, "lado": "mae", "par": "Hugo Cedro",
+  "outro_lado": [
+    { "pos": 2, "nome": "Hugo Cedro", "sexo": "M", "vivo": true },
+    { "pos": 4, "nome": "Abel Cedro", "sexo": "M", "anos": "1925 a 1990", "nota": "Era ferreiro." },
+    { "pos": 5, "nome": "Rute Peroba", "sexo": "F", "anos": "1930 a 2001" }
+  ] }
+```
+
+Em `outro_lado` cabem `pos`, `nome`, `sexo`, `vivo`, `anos`, `nivel` e `nota`. É uma ficha curta, sem papéis: entra como memória da família. De quem está vivo ficam só o nome e o sexo.
+
+O título vira "Título: lado da mãe". Para escolher outro, ponha no `familia.json`:
+
+```json
+"lados": { "pai": "Família Jequitibá", "mae": "Família Aroeira" }
+```
+
 #### Quem tem dois casais de pais
 
 Foi criado por um casal e nasceu de outro? Faça duas páginas, uma para cada família, com um botão que leva de uma para a outra.

@@ -17,6 +17,7 @@ function botoes() {
   $('#gNum').textContent = plu(estado.geracoes, 'geração', 'gerações'); $('#gMenos').disabled = estado.geracoes <= 3; $('#gMais').disabled = estado.geracoes >= MAXG; $('#gTodas').disabled = estado.geracoes >= MAXG;
   $('#bPistas').setAttribute('aria-checked', estado.pistas);
   $('#bIrmaos').hidden = estado.modo !== 'arvore'; $('#bIrmaos').setAttribute('aria-checked', estado.irmaos);
+  caixaRecorte();
   $('#bVivos').setAttribute('aria-pressed', estado.esconder); $('#bVivos span').textContent = estado.esconder ? 'Mostrar vivos' : 'Esconder vivos';
 }
 function entra() { // primeira vez em cada jeito: a árvore sobe
@@ -141,6 +142,15 @@ addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimati
 
 document.body.dataset.aba = 'arvore';
 if (!HIST.length) $('[data-aba=historias]').hidden = true; // sem histórias, a aba não aparece
+/* Família inteira, um lado só ou a família de um meio-irmão. A escolha fica guardada e a página é redesenhada do começo. */
+function caixaRecorte() {
+  if (!RECORTES.length) return;
+  const s = $('#sRecorte'), nomes = { 2: 'Só o lado do pai', 3: 'Só o lado da mãe' }, diz = r => r[0] === 'i' ? troca('Família de ' + IRMAOS_R.find(q => 'i' + q.i === r).x.nome) : nomes[r];
+  s.innerHTML = `<option value="">Família inteira</option>${RECORTES.map(r => `<option value="${r}">${esc(diz(r))}</option>`).join('')}`;
+  s.value = RECORTE; s.hidden = false; document.body.classList.add('recortes');
+  if (RECORTE) { $('#bInicio').textContent = troca(FAM.titulo); document.title = troca(FAM.titulo); }
+}
+$('#sRecorte').addEventListener('change', e => { guarda.poe('recorte', e.target.value); location.reload(); });
 if (FAM.outra_arvore) { const a = $('#aOutra'), t = FAM.outra_arvore.nome; a.href = encodeURIComponent(FAM.outra_arvore.arquivo); a.title = 'Abrir a outra árvore: ' + t; a.setAttribute('aria-label', a.title); $('span', a).textContent = t; a.hidden = false; }
 if (FAM.sem_vivos) $('#bVivos').hidden = true; // nesta versão os nomes já não estão no arquivo
 $('#legenda').addEventListener('toggle', () => { if (estado.aba === 'arvore' && atual() === leque && leque.entrou && !leque.vista.tocado && painel.hidden) leque.cabe(); if (estado.aba === 'arvore' && atual() === arvore && arvore.entrou && !arvore.vista.tocado) arvore.cabe(); });
