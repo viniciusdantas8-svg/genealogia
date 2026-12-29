@@ -108,7 +108,7 @@ Testado em 29/12/2026: um sobrenome italiano comum, com **Brasile** marcado, tro
 
 | País | Comece por |
 |---|---|
-| Portugal | [Digitarq](https://digitarq.arquivos.pt), [tombo.pt](https://tombo.pt) (acha os livros de cada freguesia), [Nós, Portugueses](https://nosportugueses.pt/pt/paroquiais), [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/) (famílias já montadas, em poucas regiões). [Passaportes](#portugal-o-registro-de-passaporte) nos arquivos distritais e na [base do CEPESE](https://www.remessas.cepese.pt/remessas/mod/itsdatabase/view.php?n=1&v=1). Falta o batismo? [Anos quase vazios](#portugal-o-livro-de-batismo-tem-anos-quase-vazios) |
+| Portugal | [Digitarq](https://digitarq.arquivos.pt), [tombo.pt](https://tombo.pt) (acha os livros de cada freguesia), [Nós, Portugueses](https://nosportugueses.pt/pt/paroquiais), [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/) (famílias já montadas, em poucas regiões). [Passaportes](#portugal-o-registro-de-passaporte) nos arquivos distritais e na [base do CEPESE](https://www.remessas.cepese.pt/remessas/mod/itsdatabase/view.php?n=1&v=1). Falta o batismo? [Anos quase vazios](#portugal-o-livro-de-batismo-tem-anos-quase-vazios). Évora? [Do índice ao livro](#portugal-évora-do-índice-ao-livro-e-os-enterros-da-misericórdia) |
 | Itália | [Portale Antenati](https://antenati.cultura.gov.it), registro civil por província, grátis e sem login. [Passo a passo](#itália-descobrir-o-comune-e-usar-o-portale-antenati). Não sabe a província? [Mapa de sobrenomes](#itália-em-que-província-começar-pelo-mapa-de-sobrenomes). Não sabe o comune, ou ele não tem livro? [Busca por nome](#itália-a-busca-por-nome-do-antenati-e-o-comune-sem-livro). Vicenza sem livros principais? [Índices, *allegati* e ARSAS](#itália-vicenza-quando-só-há-índice-decenal-allegati-e-listas-militares). Província de Pádua: [no FamilySearch](#itália-registro-civil-de-pádua-no-familysearch-com-imagem) |
 | França: Córsega | [Arquivo da ilha](#frança-registro-civil-da-córsega), registro civil por comuna, grátis e sem cadastro |
 | Bélgica | [Registro civil por aldeia](#bélgica-registro-civil-por-aldeia), de 1796 a 1900, com lista de nomes por ano. Grátis, com conta. A mãe muda de nome? [Registro de moradores](#bélgica-o-registro-de-moradores-por-casa) |
@@ -184,6 +184,35 @@ Testado em 28/12/2026 em um livro de uma freguesia de Portugal, do fim do sécul
 **O mesmo livro em dois arquivos.** Muitas freguesias têm livros num arquivo distrital (código `PT/AD...`) e outros na Torre do Tombo (código `PT/TT/PRQ/...`), com o mesmo final de código e anos diferentes. No Digitarq, busque a freguesia nos dois e junte os anos. Um livro só pode guardar mais de cem anos de casamentos, e o de batismos pode começar muito depois. Exemplo inventado: Vila do Cedro tem no arquivo distrital casamentos de 1706 a 1858 num livro de 448 imagens, e batismos só de 1873 em diante; na Torre do Tombo, o mesmo final de código traz 1753 a 1911. *Engana* porque o site de um arquivo não avisa que o outro tem mais anos. Testado em 28/12/2026 em duas freguesias do Norte: nos casamentos dos anos 1660 já vinham os pais dos noivos. Dica de [helommr](https://github.com/helommr), no [PR 165](https://github.com/jotage0410/genealogia-brasil/pull/165).
 
 **Olhe também os livros curtos e de data estranha da mesma paróquia.** O padre que veio depois pode ter lançado os batismos atrasados em outro livro. Em Águas Santas, na Maia, os batismos param em janeiro de 1830. Os que faltaram, de 1830 a 1834, estão num [livro de 50 fotos](https://digitarq.arquivos.pt/documentDetails/87efee76fe3a4f6b968ed916cda6cddd) que o catálogo data só de "1803-06-05" (`PT/ADPRT/PRQ/PMAI01/001/0009`). Leia inteiro, porque os anos estão misturados. Só entrou quem mandou refazer o registro, então não achar não prova nada. O livro foi lido inteiro em 28/12/2026. Dica de [moreiralud](https://github.com/moreiralud), na issue [121](https://github.com/jotage0410/genealogia-brasil/issues/121).
+
+### Portugal: Évora, do índice ao livro e os enterros da Misericórdia
+Serve quando você sabe que a pessoa é da cidade de Évora, mas não a freguesia, ou quando falta o óbito. Para abrir um livro pelo tombo.pt, veja o [passo a passo geral](#portugal-chegar-na-foto-do-livro-da-igreja).
+
+1. No FamilySearch, busque o sobrenome exato na coleção "Portugal, Évora, Registros Paroquiais, 1533-1912", com o lugar "Évora, Portugal". O resultado pode vir sem a freguesia e sem foto. Anote a data, os pais e os padrinhos.
+2. Abra o [distrito de Évora no tombo.pt](https://tombo.pt/d/evora) e comece pela [Sé](https://tombo.pt/f/evr12), que tem 307 livros com imagem, de 1535 a 1911, grátis e sem login. Depois vá às outras freguesias da cidade.
+3. Não está no dia do índice? Leia duas semanas para cada lado e teste o dia com os algarismos trocados. "7bro" é setembro, não julho.
+4. **Página ilegível? Vá para o meio do livro.** Alguns foram fotografados duas vezes: primeiro com a tinta vazada, depois bem mais legível. Nos casamentos da Sé, a parte boa começa na imagem 242 do livro 002/0014 (1685 a 1697) e na 243 do 002/0015 (1697 a 1709). Nos casamentos de [Santo Antão](https://tombo.pt/f/evr05), perto da 205 do 002/0007 (1689 a 1712).
+5. **Não há livro de casamentos da época? Abra os mistos**, que ficam em outra lista na página da freguesia:
+   - [São Pedro](https://tombo.pt/f/evr10): os livros só de casamentos começam em 1718. O misto 004/0004 (1640 a 1718) tem casamentos no fim, fora da ordem dos anos.
+   - [São Miguel de Machede](https://tombo.pt/f/evr09): no misto 004/0002, de 1615 a 1701, da imagem 183 em diante, mais ou menos.
+   - [São Matias](https://tombo.pt/f/evr22): no misto 004/0002, de 1662 a 1708, da imagem 68 em diante.
+6. Não achou na cidade? Leia as aldeias em volta. O casamento pode dizer de que freguesia a pessoa veio, e isso abre o próximo livro.
+
+Exemplo inventado: o índice diz que Bento Jatobá foi batizado em Évora em 13 de maio de 1720. No livro da Sé não há nada no dia 13. O batismo está em 31 de maio: o índice trocou os algarismos.
+
+*Engana* porque o índice também pula batismos: de cinco irmãos que achamos folheando os livros da Sé, ele só trazia dois. Há folhas fora de ordem, e uma das duas fotografias pode pular uma folha que está na outra. Para saber onde você está, siga o número da imagem e o nome do arquivo na tela, não o número `selectedFile` do endereço.
+
+**Falta o óbito? Veja os enterros da Misericórdia.** Na Sé, os livros de óbitos começam em 1737. Antes disso, a Santa Casa anotava os enterros que fazia na cidade, nos Livros dos Defuntos.
+1. No [Digitarq](https://digitarq.arquivos.pt), busque `Livro dos Defuntos SCMEVR`. Os volumes têm o código `PT/ADEVR/MIS/SCMEVR/H/003/`, e os que a busca mostrou vão de 1572 a 1826. O 0014 vai de 1691 a 1703, e o 0015, de 1703 a 1716.
+2. Abra o volume do ano e ache o mês, que tem título próprio.
+3. Leia os nomes na margem. O texto pode dar marido ou mulher, pais, terra, ofício e a igreja do enterro.
+4. Confira se todos os meses apareceram: há folhas fora de ordem e repetidas.
+
+Exemplo inventado: Bento Jatobá some dos livros da freguesia em 1702. No volume de 1691 a 1703 está "marido de Rita Curió, sepultado em São Francisco".
+
+*Engana* porque só entra quem a Misericórdia enterrou, e quase só adultos. Não achar não prova que a pessoa estava viva, menos ainda uma criança.
+
+Testado em 28/12/2026, na imagem: um batismo da Sé achado pelo índice; batismos e casamentos do fim do século 17 e começo do 18 na Sé, em outras freguesias da cidade e em aldeias; e dois volumes da Misericórdia, lidos pela margem, em que a pessoa procurada não apareceu. Os volumes 0014 e 0015 abriram sem login; os outros, só vimos no catálogo. As listas de livros foram conferidas de novo em 29/12/2026.
 
 ### Portugal: o registro de passaporte
 Serve quando você sabe o **concelho** de onde a pessoa saiu e quer os pais, a aldeia ou a família que veio junto. O registro pode trazer pais, terra, idade, ofício, altura, porto e os filhos.
