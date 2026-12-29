@@ -16,6 +16,30 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Endereços verificados
 | [Digitarq, Inquisição de Lisboa](https://digitarq.arquivos.pt) | Processos da visitação do Santo Ofício a Pernambuco e Itamaracá (1593 a 1595) e processos posteriores de cristãos-novos | Grátis, sem login. Passo a passo em [Inquisição](../metodos/18-inquisicao.md) | testado em [18-inquisicao.md](../metodos/18-inquisicao.md) |
 | Clóvis Beviláqua, *História da Faculdade de Direito do Recife* | Listas de bacharéis formados no Recife (desde Olinda, 1828), de todas as províncias do Norte e Nordeste | Procure no Google Livros, Internet Archive ou bibliotecas digitais. Ótimo para localizar filhos de famílias do Nordeste que estudaram Direito | citado em [lista.md](lista.md) |
 | Fr. Antonio de Santa Maria Jaboatão, *Catálogo genealógico das principais famílias* (Revista do IHGB, t. 52, 1889) | Famílias da Bahia e de Pernambuco até 1768 | Obra antiga focada em famílias ricas; use apenas como pista e confirme nos assentos originais | pesquisado em [lista.md](lista.md) |
+| [Genealogia Pernambucana](https://www.genealogiapernambucana.com.br) (Famílias Sertanejas) | Nove livros genealógicos em PDF, cerca de 1,7 milhão de palavras somadas, e um banco consultável com mais de cem mil pessoas: pai, mãe, datas e, em muitas fichas, o **ID do FamilySearch** | Grátis, sem login. Os livros ficam em `livros.asp` e baixam inteiros. Para o banco, abra `pesquisa.asp`, escolha o campo no seletor **>> Selecione onde...** (nome, início do nome, profissão, notas, local de nascimento, de batismo, de falecimento, de sepultamento, Family Search ID, data de nascimento ou de falecimento) e tecle Enter. Veja o cuidado em [Como ler o Genealogia Pernambucana](#como-ler-o-genealogia-pernambucana) | testado em 29/12/2026: baixei os nove PDFs e procurei neles uma lista inteira de nomes; consultei o banco por nome e por local de nascimento, com nome inventado de controle em toda rodada |
+
+## Como ler o Genealogia Pernambucana
+
+O [Genealogia Pernambucana](https://www.genealogiapernambucana.com.br) é das poucas coleções genealógicas do estado abertas sem login, e tem duas armadilhas que fazem perder a busca.
+
+**1. A página só responde no navegador.** Os resultados são montados por JavaScript. Quem baixa o HTML por programa recebe sempre a mesma casca, sem resultado nenhum, e pode anotar "não achei" sem ter buscado: é o [zero falso](../metodos/09-jornais.md). Abra no navegador, espere a tela parar de mudar e só então leia. O sinal de que a busca rodou é a frase **"Resultado da Pesquisa: N pessoa(s) encontrada(s)"**, que só aparece depois que o banco responde. Faça sempre um controle com um nome inventado, como `Zzqx Jatobazeiro`: tem de voltar com 0.
+
+**2. A busca por nome procura as palavras soltas, não a frase.** Quem digita `Jatobá de Souza` recebe também `Maria Jatobá de Resende Souza` e `Rita de Souza Jatobá`. Leia a lista inteira antes de comemorar, e compare datas e lugares: nome parecido não é parentesco.
+
+**Como usar bem**
+
+1. Comece pelo campo **Local de nascimento** com o nome do município. É o jeito mais rápido de ver se alguém já mapeou gente da sua cidade.
+2. Depois procure o sobrenome composto no campo **Nome**, e confira cada resultado pelas datas dos pais, que a lista mostra ao lado.
+3. Quando a ficha trouxer **Family Search ID**, guarde: ele abre direto a ficha na árvore coletiva, com as fontes que outro pesquisador já juntou. O campo de busca também aceita o ID, se você quiser o caminho inverso.
+4. Os nove PDFs valem o download: busca de Ctrl+F no computador acha o que o banco não indexa, como padrinhos e notas.
+
+**Quando engana**
+
+- O recorte é o **Sertão**. Para Agreste, Mata e Recife o banco cobre pouco, e um zero ali não diz quase nada.
+- Tem muita **gente viva**, nascida depois de 1950, com data de nascimento e filiação. Não copie esses dados para lugar nenhum, nem para a sua própria página de família.
+- Um exemplo real do limite: em 29/12/2026 procurei um sobrenome composto do Agreste nos nove livros (1,7 milhão de palavras) e no banco. Zero nos livros; no banco, três pessoas cujo nome continha as palavras soltas, nenhuma com o sobrenome inteiro. Por local de nascimento, três municípios do Agreste deram 46, 37 e 5 pessoas, quase todas nascidas depois de 1940 e de outras famílias. A coleção é boa, mas é do Sertão.
+
+Dica de [gabrielfirminus-cmd](https://github.com/gabrielfirminus-cmd).
 
 ## Catálogos do Arquivo Público
 
