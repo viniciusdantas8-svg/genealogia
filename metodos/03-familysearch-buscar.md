@@ -468,6 +468,19 @@ Um filme de cartório pode juntar dez ou mais livros, com milhares de imagens. V
 
 Testado em 28/12/2026, num filme de óbitos de registro civil da Paraíba, com 3.318 imagens e 16 livros: a folha anotada na margem de um casamento estava 14 imagens depois do começo do livro, e o óbito, que a busca por nome e o texto completo não achavam, estava no verso dela. Dica de [dantba](https://github.com/dantba), no [PR 133](https://github.com/jotage0410/genealogia-brasil/pull/133).
 
+**Sem cartão "FIM" entre um livro e outro.** Em filme de igreja, dois livros podem vir colados, sem cartão nem cadeado, e com anos que se cruzam: um de 1871 a 1893, depois outro que volta a 1871. Quem olha só o fim do filme acha que ele para no último ano que viu. Para achar a divisa:
+
+1. No catálogo, leia a coluna **Filme**: "Item 2", "Items 3-5". Os itens estão na ordem em que aparecem no filme, e a nota de cada um diz os anos.
+2. Abra uma imagem solta com `&i=` e passe o mouse na aba do navegador. O título traz um código `wc=...%2C372022601`. O último número é o do livro: muda quando o livro muda. Compare imagens afastadas e vá cortando o trecho ao meio até achar onde o número troca.
+3. Ou abra a imagem pelo link curto dela (`https://www.familysearch.org/ark:/61903/3:1:...`, sem o resto). Em cima aparece a trilha `Lugar › Paróquia › nome do livro`, e o contador passa a contar dentro do livro ("Imagem 147 de 217").
+4. Dentro do livro, siga pela numeração dos assentos, que o padre recomeça a cada ano, e pelo ano escrito no meio da página. Não se guie pelas datas do **Índice de imagens**: ali aparecem anos como "0245".
+
+**Exemplo inventado:** o batismo de Bento Jatobá é de 1891. A imagem 750 do filme é de 1887 e as últimas têm cadeado. O catálogo mostra que o item 2 vai de 1871 a 1893. A imagem 251 tem o número 372022601 e a 331 tem 372032601: o livro troca entre as duas, e 1891 está na 260.
+
+**Quando engana:** o código só aparece no título da aba, e algumas imagens abrem com "Não é possível exibir a imagem". Abrir pelo link curto resolve. Itens do mesmo ano em livros diferentes, como batismos de livres e de filhos de escravizadas, podem ter numeração própria: leia o título da página.
+
+Testado em 29/12/2026, num filme paroquial de 761 imagens com três livros de batismo: entre o item 1 e o 2 havia cadeados, entre o 2 e o 3 não havia nada, e o código mudou entre as imagens 290 e 331. Dica de [marproducoes](https://github.com/marproducoes).
+
 ### Livro "desordenado": mapeie os anos antes de ler
 No catálogo, muitos livros aparecem como "desordenado : falta anos". Antes de ler página por página, descubra que anos o livro tem. Assim você não gasta horas num livro que nem tem o ano procurado.
 
