@@ -158,6 +158,15 @@ class Faltam(unittest.TestCase):
         self.assertEqual(titulos(bento, rita), ["Casamento de Bento Jatobá com Rita Curió"])  # um papel só para os dois
         self.assertEqual(titulos(bento, {**rita, "nasceu": "1960"}), [], "ela pode estar viva")
 
+    def test_resumo_da_lista_de_nomes_com_casal_falecido(self):
+        bento = nomes.linha("Bento Jatobá", nasceu="1870", morreu="1930", conjuge="Rita Curió")
+        rita = nomes.linha("Rita Curió", nasceu="1880", conjuge="Bento Jatobá")
+        texto = "\n".join(faltam.resumo(faltam.da_lista((bento, rita), hoje=2026)))
+        self.assertIn("casamento   0 de 1 em casa", texto)
+        casamento = papel(arquivo="1898_casamento_bento-jatoba.jpg", ano="1898", tipo="casamento", pessoas="Bento Jatobá|Rita Curió", lido="imagem")
+        texto_com_papel = "\n".join(faltam.resumo(faltam.da_lista((bento, rita), indice=[casamento], hoje=2026)))
+        self.assertIn("casamento   1 de 1 em casa", texto_com_papel)
+
     def test_sem_arvore_usa_a_lista_de_nomes(self):
         linhas = [nomes.linha("Bento Jatobá", nasceu="1870", morreu="1930", lugares="Vila do Ipê, BA", pais="Tomé Jatobá e Ana Ipê"), nomes.linha("Rita Curió", nasceu="1880"),
                   nomes.linha("Tomé Vivo", nasceu="1960"), nomes.linha("Sem Data"), nomes.linha("Padre Ciro", nasceu="1850", morreu="1900", tipo="ligado")]

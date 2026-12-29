@@ -406,7 +406,7 @@ def resumo(r):
     posicoes = {p["pos"] for p in r["pessoas"]}
     for fato in FATOS:
         # o casamento é um papel só para os dois: conta uma vez
-        s = [p["papeis"][fato] for p in r["pessoas"] if p["papeis"].get(fato) and not (fato == "casamento" and p["pos"] % 2 and p["pos"] - 1 in posicoes)]
+        s = [p["papeis"][fato] for p in r["pessoas"] if p["papeis"].get(fato) and not (fato == "casamento" and p["pos"] is not None and p["pos"] % 2 and p["pos"] - 1 in posicoes)]
         if s:
             linhas.append(f"  {fato:<11} {s.count('tem')} de {len(s)} em casa" + (f", {s.count('indice')} só no índice" if "indice" in s else ""))
     if r.get("sem_data"):
