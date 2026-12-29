@@ -78,6 +78,15 @@ def iguais(caminhos):
     return [g for g in grupos.values() if len(g) > 1]
 
 
+def nome_ocupado(novo, origem):
+    """Outro papel já usa este nome? Foto e PDF com o mesmo nome dividiriam o mesmo .txt, e o texto de um valeria para o outro."""
+    if novo.exists() or novo.with_suffix(".txt").exists():
+        return True
+    if novo.suffix in (".txt", ".md"):  # é a transcrição: fica ao lado do papel que tem o mesmo nome
+        return False
+    return any(p != origem for p in novo.parent.glob(f"{novo.stem}.*"))
+
+
 def cmd_ver(args):
     casa = Path(args.casa)
     if not casa.is_dir():
@@ -136,7 +145,7 @@ def cmd_guardar(args):
 
         base = f"{args.ano}_{tipo}_{apelido(args.titulo or (args.de[0] if args.de else 'sem-nome'))}"
         novo, n = destino / f"{base}{fim}", 2
-        while (novo.exists() and novo != origem) or (novo != origem and novo.with_suffix(".txt").exists()):
+        while novo != origem and nome_ocupado(novo, origem):
             novo, n = destino / f"{base}_{n}{fim}", n + 1
 
         dentro = casa in origem.parents

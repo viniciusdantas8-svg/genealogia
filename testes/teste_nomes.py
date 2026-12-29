@@ -342,6 +342,24 @@ class Arquivos(Base):
         self.assertEqual((self.casa / "evidencias" / "1871_casamento_bento-jatoba.jpg").read_bytes(), b"um")
         self.assertEqual((self.casa / "evidencias" / "1871_casamento_bento-jatoba_2.jpg").read_bytes(), b"dois")
 
+    def test_foto_e_pdf_nao_dividem_o_texto(self):
+        self.foto.with_suffix(".txt").unlink()
+        self.guarda(self.foto)
+        pdf = self.entrada / "certidao.pdf"
+        pdf.write_bytes(b"dois")
+        pdf.with_suffix(".txt").write_text("Rita", "utf-8")
+        self.guarda(pdf)
+        da_foto = self.casa / "evidencias" / "1871_casamento_bento-jatoba.txt"
+        self.assertFalse(da_foto.exists(), "o texto do PDF não é o da foto")
+        self.assertEqual((self.casa / "evidencias" / "1871_casamento_bento-jatoba_2.txt").read_text("utf-8"), "Rita")
+        self.assertIn("SEM TEXTO AO LADO: a busca de nomes não enxerga: 1", self.arquivos("ver"))
+        # A transcrição guardada depois continua indo para o lado da foto
+        leitura = self.entrada / "leitura.txt"
+        leitura.write_text("Bento", "utf-8")
+        self.guarda(leitura)
+        self.assertEqual(da_foto.read_text("utf-8"), "Bento")
+        self.assertNotIn("SEM TEXTO AO LADO", self.arquivos("ver"))
+
     def test_repetido_fica_onde_esta(self):
         self.guarda(self.foto)
         copia = self.entrada / "IMG_1 (1).jpg"
