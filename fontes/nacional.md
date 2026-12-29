@@ -168,6 +168,30 @@ Lista própria em [metodos/11-imigrantes.md](../metodos/11-imigrantes.md).
 | [Projeto Compartilhar](http://www.projetocompartilhar.org/) | Inventários e testamentos transcritos, São Paulo e Minas | conferido |
 | [IHGB](https://www.ihgb.org.br) | Revista desde 1839, arquivo | conferido |
 
+## Donos de fábrica e oficina em 1920
+
+O recenseamento de 1920 é conhecido pela lista dos donos de **terra**. Do mesmo censo saiu outra, a dos donos de **fábrica e oficina** do país inteiro: 13.336 estabelecimentos, em dois volumes. Serve para o antepassado que tinha serraria, olaria, curtume, sapataria, selaria, marcenaria, cervejaria ou tecelagem.
+
+Cada linha traz o dono, o nome da casa, o município, a localidade (na cidade, muitas vezes com **rua e número**) e o que se fabricava ali. "Viuva Fulano", "Herdeiros de" e "& Filhos" também aparecem, e já dizem algo da família.
+
+| Volume | Estado e página em que ele começa | Onde ler |
+|---|---|---|
+| I, de 1924 | Alagoas 4, Amazonas 24, Bahia 30, Ceará 60, Distrito Federal (a cidade do Rio) 78, Espírito Santo 176, Goiás 180, Maranhão 182, Mato Grosso 188, Minas 190, Pará 266, Paraíba 276, Paraná 292, Pernambuco 330, Piauí 356, Estado do Rio 360, Rio Grande do Norte 390 | [Internet Archive](https://archive.org/details/recensev1mento1924acr), com busca de palavra. Também em [PDF no IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv14642_1.pdf), só imagem |
+| II, de 1925 | Rio Grande do Sul 4, Santa Catarina 114, São Paulo 162, Sergipe 412, Acre 426 | [PDF no IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv14642_2.pdf), 31 MB, só imagem |
+
+Tudo grátis, sem login. O número da página é o impresso no alto do livro. No PDF, ela cai na mesma conta ou até três antes.
+
+1. **Volume I:** abra no Internet Archive, clique na lupa e procure o sobrenome. Acento não faz diferença. Repita com a grafia da época (Souza, Luiz, Castello) e, se o nome começa com **F**, também com **P**: a máquina leu "Prancisco" 17 vezes.
+2. Leia **duas páginas juntas**. A da esquerda tem o dono, a casa e o município. A da direita tem, na mesma altura, a rua e o que se fabricava.
+3. **Volume II:** não tem busca. Vá à página do estado. Dentro dele a ordem é por ramo: tecido, couro, madeira, metal, barro, química, comida e bebida, roupa e calçado, móvel, construção, carroça e sela. O índice das páginas 431 a 434 diz onde está cada ramo em cada estado.
+4. Achou? Com a rua e o número, procure o anúncio no almanaque e no jornal, e as escrituras no cartório de notas daquela cidade.
+
+**Exemplo inventado:** a família diz que Bento Jatobá "tinha uma sapataria". Na parte de Minas, em roupa e calçado, está "Viuva Bento Jatobá, Casa Curió, Vila das Aroeiras". Na página ao lado: "Rua do Commercio, 12, Calçados". Já se sabe que Bento morreu antes de setembro de 1920, e em que rua procurar.
+
+**Testei** em 29/12/2026. Li na imagem a primeira página de cada estado, nos dois volumes, e a tabela do livro soma mesmo 13.336. Depois procurei, no texto que a máquina fez do volume I, os 32 donos de uma página que eu já tinha lido na imagem: 30 vieram certos, e nos outros dois ela tinha trocado o F por P.
+
+*Engana* porque só mostra quem era dono naquele dia: empregado não aparece, e o livro não diz que tamanho de oficina entrou. Zero não prova que a família não tinha uma. Nome igual não prova parentesco. E o "Distrito Federal" dali é a cidade do Rio, não Brasília.
+
 ## Listas de moradores
 - São Paulo: [Maços de População](https://web.arquivoestado.sp.gov.br/web/digitalizado/textual/macos_populacao), 1765 a 1866, parte digitalizada. Casa por casa, com nome, idade, parentesco, cor e ocupação.
 - Minas Gerais: listas nominativas da década de 1830, estudadas pela UFMG (Cedeplar). O endereço da base não abriu no dia da conferência. Há transcrição de 351 lugares no Minhas Origens: veja o [guia de Minas](minas-gerais.md).
