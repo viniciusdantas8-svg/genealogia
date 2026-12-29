@@ -22,6 +22,8 @@ minha-familia/
 # Páginas montadas
 arvore.html
 arvore-*.html
+site.html
+site-*.html
 
 .DS_Store
 __pycache__/

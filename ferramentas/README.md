@@ -18,6 +18,7 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `gedcom.py` | Importa arquivo `.ged` para `nomes.csv` e `arvore/dados/`, e exporta a árvore para GEDCOM 5.5.1 (com `--sem-vivos`) |
 | `auditar.py` | Confere contas impossíveis, datas divergentes (régua de 5 anos), implexos e passos fracos na árvore |
 | [`arvore/`](arvore/README.md) | Monta a página da árvore em HTML, com suporte a implexo (`mesmo_que`) e impressão em PDF |
+| [`site/`](site/README.md) | Monta o site da família em um arquivo só: árvore de casais, ficha de cada pessoa, mapa, linha do tempo, papéis e o que falta. Serve desde a lista de nomes |
 | `novidades.py` | Diz o que você descobriu e ainda não está aqui, e se escapou nome da sua família no texto que vai mandar |
 | `confere.py` | Procura dado pessoal, link ou âncora quebrada e roteiro sem descrição antes de publicar aqui |
 | `verificar_links.py` | Confere se os links externos em `fontes/` e `metodos/` ainda abrem, separando erro real de bloqueio a robôs |

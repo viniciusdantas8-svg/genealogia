@@ -10,6 +10,14 @@ python3 ferramentas/arvore/monta.py exemplo/arvore/dados exemplo/arvore/fotos mi
 
 Abra `minha-familia/exemplo.html` com dois cliques. (Crie a pasta `minha-familia` antes, se ainda não existe.)
 
+## O site com tudo
+
+```bash
+python3 ferramentas/site/monta_site.py --casa exemplo --abrir
+```
+
+Junta a árvore, a lista de nomes, os papéis e o diário de buscas do exemplo em `exemplo/site.html`. [Como funciona](../ferramentas/site/README.md).
+
 ## Quem aparece sem ser procurado
 
 Clara foi atrás do casamento de Gaspar Jatobá. O papel, inventado, dizia:

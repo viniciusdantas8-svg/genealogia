@@ -63,6 +63,7 @@ Abra o roteiro em `.claude/skills/NOME/SKILL.md` e siga, sem anunciar.
 | Ficha com pouca fonte | Encha com fontes, eventos e história | `rechear-ficha` |
 | "Pode pôr", "aprovado" | Lance só o que ela aprovou, com diário | `lancar` |
 | Achado bom, festa de família, "quero mostrar" | Conte a história, monte a página | `historia`, `arvore-html` |
+| "Quero ver tudo", "faz um site", "o que já temos?" | Monte o site da família e abra para ela | `site` |
 | Descobriu método ou fonte que não está aqui | Anote e, no fim, peça para mandar em pull request | `contribuir` |
 | Pediu para mudar ou salvar algo em `fontes/`, `metodos/` ou nos roteiros, na cópia ou no fork dela | Faça e, **na mesma resposta**, pergunte se pode mandar também para `jotage0410/genealogia-brasil` | `contribuir` |
 

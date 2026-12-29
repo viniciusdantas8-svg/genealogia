@@ -29,4 +29,6 @@ python3 ferramentas/arvore/monta.py minha-familia/arvore/dados minha-familia/arv
 
 8. Leia os avisos e corrija. Abra no navegador e olhe cada visão, no computador e no celular. Quando a mesma pessoa aparecer em dois ramos (casamento entre primos), use `"mesmo_que": POSICAO` na segunda ocorrência para evitar duplicar a ascendência. Alguém foi criado por um casal e nasceu de outro? Pergunte se a pessoa quer mostrar os dois lados e faça duas páginas ligadas por um botão (`outra_arvore`, no `familia.json`). Se a pessoa quiser salvar em PDF ou levar no papel, use os botões "Imprimir" dentro da própria página. Quer levar para outro programa ou mandar para um primo? Rode `python3 ferramentas/gedcom.py exportar minha-familia/arvore/dados minha-familia/publica.ged --sem-vivos`. Sem o `--sem-vivos`, os nomes de quem está vivo vão junto: só para guardar em casa.
 
+**Quer ver também** a lista de nomes, os papéis guardados, as buscas e o que falta? Monte o site (roteiro `site`): ele usa estes mesmos dados e leva a página da árvore junto.
+
 **Para mandar a parentes**, monte com `--sem-vivos` e outro nome de arquivo. Mesmo assim, avise: a página tem dados da família e não deve ir para site aberto.

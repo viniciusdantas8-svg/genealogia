@@ -81,6 +81,7 @@ Não tem comando para decorar nem menu. Você fala do seu jeito, e o Claude deci
 | "Isso está certo mesmo?" | Reabre o documento e tenta derrubar a própria conclusão |
 | "Pode pôr na árvore" | Vê se outro parente já fez a ficha, lança no FamilySearch o que você aprovou e anota como desfazer |
 | "Quero mostrar para a família" | Conta a história e monta a página da árvore |
+| "Quero ver tudo o que já temos" | Monta [o site da família](ferramentas/site/README.md): mapa, árvore, ficha de cada pessoa, papéis, datas e o que falta achar |
 | Some por um mês e volta com "e aí?" | Lembra onde parou e continua |
 
 E o visual? Também tem. No fim, a árvore sai em um arquivo que abre sem internet. Esta é de uma família inventada:
