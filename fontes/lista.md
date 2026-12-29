@@ -4,6 +4,8 @@ Arquivos, bases, livros, almanaques e jornais que abrimos na pesquisa que deu or
 
 **Descobriu uma fonte que não está aqui? Ela entra.** O Claude anota e pede o seu sim para mandar. Sem ele, siga o [CONTRIBUTING](../CONTRIBUTING.md).
 
+[Pesquisa por país, comunidade e rota](internacionais/README.md) — guias de fontes internacionais e resultados dos testes de acesso.
+
 Situação de cada uma:
 - **pesquisado**: procuramos nomes ali dentro, por índice, por palavra ou lendo a página;
 - **trechos**: só vimos os pedaços que o site mostra;
