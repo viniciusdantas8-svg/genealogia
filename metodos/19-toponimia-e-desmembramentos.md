@@ -37,6 +37,19 @@ Ele diz de que município o lugar era naquele ano, subindo de mãe em mãe (Voto
 3. **Paróquia e diocese da época.** Veja a data de criação da paróquia (no site da diocese ou nos livros do FamilySearch) e confira a sucessão de dioceses em [Catholic Hierarchy](https://catholic-hierarchy.org/country/dbr.html) ou [GCatholic](https://gcatholic.org/dioceses/country/BR).
 4. **Cartórios incorporados.** Se um distrito ou cartório antigo fechou, confira no Justiça Aberta do CNJ ([passo a passo](../fontes/nacional.md#justiça-aberta-para-onde-foi-o-livro-do-cartório-que-fechou)) e no [Portal da Transparência do Registro Civil](https://transparencia.registrocivil.org.br/cartorios) qual serventia ficou com o acervo.
 5. **FamilySearch: Catálogo e Imagens.** Busque primeiro pelo nome do **município-mãe** e pelos **nomes antigos** do lugar. Em Imagens, use "Lugares ao redor" no painel "Refinar pesquisa" (caminho 80 de [01-caminhos.md](01-caminhos.md)).
+6. **Procure também pelo nome NOVO, para o período em que ele ainda não existia.** O catálogo costuma usar o nome de hoje, e um livro de 1919 pode estar catalogado sob um nome que a vila só recebeu em 1949. É o passo 5 ao contrário, e os dois são precisos: pelo nome velho para o que foi catalogado na época, pelo nome novo para o que foi catalogado depois.
+
+### Dois acervos de nomes diferentes podem ser o mesmo cartório
+
+Quando o catálogo traz "Cidade Velha, casamentos 1910-1914" e "Cidade Nova, casamentos 1918-1922", é fácil ler como dois lugares. Se a cidade mudou de nome entre uma data e outra, **são os livros seguidos da mesma serventia**, e a aparente lacuna entre 1914 e 1918 pode ser só a divisão dos volumes.
+
+Antes de concluir que o acervo de um lugar acaba num ano, verifique se ele não continua sob o outro nome.
+
+Exemplo inventado: a vila de **Ipê Velho** virou município de **Vila Nova do Ipê** em 1938. No catálogo aparecem "Ipê Velho, 1905-1930" e "Vila Nova do Ipê, 1931-1960". São o mesmo cartório, e um casamento de 1935 está no segundo mesmo que a família sempre tenha chamado o lugar de Ipê Velho.
+
+*Engana* quando o distrito antigo tinha cartório próprio e continuou a ter depois da emancipação: aí são mesmo dois acervos, e vale olhar os dois.
+
+Testado em 29/12/2026, num município de Alagoas que mudou de nome ao se emancipar em 1949: dois acervos de nomes diferentes, tratados por nós como cidades distintas, eram a mesma serventia; e um registro feito quando a vila ainda tinha o nome antigo estava catalogado sob o nome moderno.
 
 ## Exemplo inventado
 
@@ -52,6 +65,7 @@ Resultado: para um nascimento de 1912, o batismo pode estar nos livros paroquiai
 
 - **Município homônimo em outro estado:** antes da reforma de 1943 havia várias "Vila Nova", "Boa Vista", "Santa Cruz" e "São José" no país. Confira sempre o estado e as freguesias vizinhas na primeira folha do livro.
 - **Lembrança usa o nome novo para evento antigo:** a certidão de óbito de 1975 diz "natural de Vila Nova do Ipê", mas em 1912 esse nome ainda não existia. O papel de época traz o nome velho.
+- **A lembrança da família pode usar o nome velho para evento novo, e o catálogo o nome novo para evento velho.** Os dois erram para lados opostos, e quem procura por um só nome perde metade do acervo.
 - **Cartório distrital aberto antes da emancipação:** muitos distritos já tinham cartório próprio décadas antes de virarem município (por exemplo, cartório em 1921 e município só em 1947). Procure tanto no distrito quanto na sede do município-mãe.
 - **O cartório da cidade diz que não tem?** Procure o cartório do **distrito**, pelo nome antigo do lugar. Muito distrito pequeno ainda tem o seu, com os livros desde a abertura. O nome do livro no FamilySearch costuma dizer qual é ("povoado, município de tal"). Confira endereço e telefone em mais de uma lista, e ligue antes: distrito extinto pode ter mandado os livros para a sede. Exemplo inventado: Rita Curió nasceu em 1928 na Vila do Ipê. A sede não acha, e o livro está no cartório da própria vila. Visto em 29/12/2026 num distrito do oeste paulista, com livros de 1929 em diante e cartório aberto. Dica de [benjenheiro](https://github.com/benjenheiro), na issue [393](https://github.com/jotage0410/genealogia-brasil/issues/393).
 
