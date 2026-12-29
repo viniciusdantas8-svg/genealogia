@@ -92,6 +92,15 @@ class Lista(Base):
         self.assertIn("não entra", self.nomes("anotar", "Bento Curió", "--nasceu", str(nomes.HOJE - 40)))
         self.assertFalse(self.lista.exists())
 
+    def test_vivo_nao_entra_por_anotar_com_data_em_duvida(self):
+        recente = nomes.HOJE - 40
+        for nasceu in (f"entre 1900 e {recente}", f"c{recente}", f"depois de {recente}"):
+            self.assertIn("não entra", self.nomes("anotar", "Bento Curió", "--nasceu", nasceu), nasceu)
+        self.assertFalse(self.lista.exists())
+        self.assertIn("Entrou", self.nomes("anotar", "Rita Curió", "--nasceu", "entre 1880 e 1890"))
+        self.assertIn("Entrou", self.nomes("anotar", "Simão Jatobá", "--nasceu", "c1870"))
+        self.assertIn("Entrou", self.nomes("anotar", "Olívia Imbuia", "--nasceu", f"entre 1900 e {recente}", "--morreu", "c1990"))
+
     def test_pai_e_filho_com_o_mesmo_nome(self):
         self.nomes("anotar", "Bento Jatobá", "--nasceu", "1840")
         self.nomes("anotar", "Bento Jatobá", "--nasceu", "1870", "--novo")

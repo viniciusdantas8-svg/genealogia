@@ -318,8 +318,20 @@ def gravar(linhas, caminho=LISTA):
     tabela_csv.gravar(caminho, linhas, COLUNAS)
 
 
+def regras_da_arvore():
+    """O monta.py, que tem a conta de quem pode estar vivo. A lista e a página usam a mesma."""
+    pasta = str(Path(__file__).resolve().parent / "arvore")
+    if pasta not in sys.path:
+        sys.path.insert(0, pasta)
+    import monta
+    return monta
+
+
 def pode_estar_viva(nasceu, morreu):
-    return not ano_de(morreu) and ano_de(nasceu) is not None and ano_de(nasceu) > HOJE - VIVO
+    """Sem óbito, e pode ter nascido há menos de 110 anos: "entre 1900 e 1950" vale 1950, e "c1950" também."""
+    regras = regras_da_arvore()
+    ultimo = regras.nasceu_ate(HOJE, None, nasceu)
+    return not regras.ano_de(morreu) and ultimo is not None and ultimo > HOJE - VIVO
 
 
 def mesma(a, b):
@@ -389,11 +401,7 @@ def da_arvore(pasta):
         p = Path(pasta) / nome
         return json.loads(p.read_text("utf-8")) if p.exists() else vazio
 
-    arvore_dir = str(Path(__file__).resolve().parent / "arvore")
-    if arvore_dir not in sys.path:
-        sys.path.insert(0, arvore_dir)
-    import monta as _monta
-
+    _monta = regras_da_arvore()
     dados = abre("pessoas.json", {})
     docs = abre("documentos.json", {}).get("documentos", [])
     lugares = {x["slug"]: x["nome"] for x in abre("lugares.json", {}).get("lugares", [])}
@@ -811,8 +819,9 @@ def cmd_anotar(args):
                 print("  " + Pessoa(x).rotulo())
             sys.exit("Há mais de uma pessoa com esse nome. Mude no arquivo, ou use --novo se for outra.")
         if pode_estar_viva(args.nasceu, args.morreu):
-            obito = ano_de(iguais[0]["morreu"]) if iguais else None
-            if not obito or obito < ano_de(args.nasceu):
+            ano = regras_da_arvore().ano_de
+            obito = ano(iguais[0]["morreu"]) if iguais else None
+            if not obito or obito < ano(args.nasceu):
                 sys.exit(f"{args.nome} nasceu há menos de {VIVO} anos e não tem óbito compatível. Pode estar viva: não entra na lista.")
         if iguais:
             nova["nome"] = iguais[0]["nome"]
