@@ -195,6 +195,24 @@ class Vivos(Base):
         self.assertEqual((nina['vivo'], nina['anos']), (False, '1938 a 1990'))
         self.assertTrue(any('Zeca' in a for a in avisos))
 
+    def test_faixa_na_nota_ou_entre_nao_conta_como_morte(self):
+        for p in ({'anos': 'nasceu entre 1900 a 1950'}, {'anos': 'entre 1940-1945'}):
+            self.assertTrue(self.situacao(**p)[0], p)
+        for p in ({'anos': 'nasceu entre 1880-1890'}, {'anos': 'nasceu entre 1940 a 1945, morreu em 2005'}):
+            self.assertFalse(self.situacao(**p)[0], p)
+        irmaos = [
+            {'nome': 'Zeca Jequitibá', 'sexo': 'M', 'anos': 'nasceu em 1950', 'nota': 'Morou no Recife de 1975 a 1990.'},
+            {'nome': 'Dora Jequitibá', 'sexo': 'F', 'anos': 'nasceu entre 1940-1945', 'nota': 'Estudou em Campinas 1960-1965.'},
+            {'nome': 'Nina Jequitibá', 'sexo': 'F', 'anos': 'nasceu em 1938', 'nota': 'Já tinha morrido em 1995.'},
+            {'nome': 'Alípio Jequitibá', 'sexo': 'M', 'anos': '1938 a 1990', 'nota': 'Trabalhou de 1960 a 1980.'},
+        ]
+        self.grava(pessoas={'pessoas': [{'pos': 1, 'nome': 'Clara Sabiá', 'vivo': True}, {'pos': 2, 'nome': 'Renato Jequitibá', 'nivel': 'certo', 'anos': '1920 a 2001', 'irmaos': irmaos}]})
+        _, d, _, _ = self.monta()
+        self.assertEqual([(x['vivo'], 'nota' in x) for x in d['pessoas'][1]['irmaos']], [(True, False), (True, False), (False, True), (False, True)])
+        pagina, _, _, _ = self.monta(sem_vivos=True)
+        for segredo in ('Zeca', 'Dora', 'Recife', 'Campinas'):
+            self.assertNotIn(segredo, pagina)
+
     def test_irmao_com_data_que_vai_ate_um_ano_recente(self):
         irmaos = [{'nome': f'Irmão{i} Jequitibá', 'sexo': 'M', 'anos': a, 'nota': 'Mora na rua do Cedro.'} for i, a in enumerate(
             ('nasceu entre 1900 e 1950', 'nasceu depois de 1900', 'nasceu entre 1880 e 1890'))]

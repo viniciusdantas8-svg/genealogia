@@ -125,7 +125,7 @@ def fichas(d, chave, nome, avisos):
 def tem_morte(texto):
     """O texto diz que a pessoa morreu? Vale data, "já falecida", "1901 a 1980"."""
     t = str(texto or '')
-    faixas = re.sub(r'\bcitad[oa]s?\b[^,;.]*', '', t, flags=re.I)  # "citada de 1950 a 1960" não é nascimento e morte
+    faixas = re.sub(r'\b(?:citad[oa]s?|entre)\b[^,;.]*', '', t, flags=re.I)  # "citada de 1950 a 1960" e "entre 1940-1945" não são nascimento e morte
     return not SEM_NOTICIA.search(t) and bool(MORTE.search(t) or re.search(r'\d{4}\s*(?:a|até|-|\u2013)\s*\d{4}', faixas))
 
 
@@ -173,10 +173,13 @@ def parece_viva_grupo(membros, docs, hoje):
 def parente(x, geracao, hoje, tratados):
     """Irmão, tio, sobrinho ou outro par. Se está vivo, ou pode estar, ficam só o nome, o sexo e o lugar na família."""
     x = dict(x)
-    t = f'{x.get("anos") or ""} {x.get("nota") or ""}'
+    anos_txt, nota_txt = str(x.get('anos') or ''), str(x.get('nota') or '')
+    t = f'{anos_txt} {nota_txt}'
     vivo = x.get('vivo') is True
-    if not vivo and not tem_morte(t):
-        a = nasceu_ate(hoje, None, x.get('anos'), t)
+    # Na nota, uma faixa de anos ("morou em 1975 a 1990") não é nascimento e morte; só vale notícia de óbito.
+    tem_obito = not SEM_NOTICIA.search(t) and (tem_morte(anos_txt) or bool(MORTE.search(nota_txt)))
+    if not vivo and not tem_obito:
+        a = nasceu_ate(hoje, None, anos_txt, t)
         vivo = a > hoje - IDADE if a else geracao <= 3
         if vivo:
             tratados.append(str(x['nome']))
