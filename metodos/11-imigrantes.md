@@ -679,6 +679,20 @@ Exemplo inventado: Rita Curió procura o casamento dos avós, de 1890, no distri
 
 Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 40](https://github.com/jotage0410/genealogia-brasil/pull/40). Em 27/12/2026 ele viu essa diferença nas duas listas, e nós conferimos. Grátis e sem cadastro.
 
+#### Alemanha: Vestfália católica antes de 1874, no Matricula Online
+Serve quando o registro civil alemão (que começa em 1874) não cobre o nascimento ou o casamento procurado e o microfilme do FamilySearch aparece com cadeado. Os mesmos códices católicos da Diocese de Münster costumam abrir de graça e sem login no [Matricula Online](https://data.matricula-online.eu/de/deutschland/muenster/).
+
+1. **Verifique o acervo diocesano antes de depender de um centro físico:** procure o nome da paróquia em `muenster/` no Matricula Online (use o navegador; fora dele o site costuma devolver erro 403) e pule páginas direto pelo parâmetro `?pg=` no endereço.
+2. **Confira as paróquias rurais vizinhas:** índices agregados costumam rotular o batismo com o nome da cidade-sede do distrito quando o assento real está em uma paróquia rural adjacente. Se o livro da sede der zero no ano exato, abra as paróquias vizinhas antes de descartar.
+3. **Não trate falha de carregamento como zero:** se alguma página não renderizar durante a varredura de batismos ou óbitos, anote exatamente quais páginas ficaram sem leitura e marque o resultado como parcial.
+4. **Respeite o *Rufname* (prenome de uso):** na Alemanha é comum o pai aparecer com dois ou três prenomes e os documentos no Brasil usarem só um deles (ou um prenome diferente do primeiro). Não funda em silêncio dois prenomes distintos em registros europeus e brasileiros; mantenha o conflito explícito até abrir o batismo da geração intermediária.
+
+Exemplo inventado: o índice de uma busca por `Bento Jatobá` em 1860 aponta a cidade-sede da comarca, onde o livro dá zero. Ao folhear a paróquia rural vizinha no Matricula Online, o batismo aparece na página 32. Duas páginas seguintes (33 e 34) falham ao carregar e ficam registradas como lacuna de leitura, e o nome do pai no assento alemão (`João Bernardo`) é mantido ao lado do registro brasileiro (`Bernardo`) até abrir o casamento da geração do meio.
+
+*Engana:* nem toda paróquia tem todos os séculos digitalizados; a página exibida em `?pg=` pode ser diferente da numeração impressa no papel; e o mesmo livro pode ter cadernos separados para nascimentos, casamentos e óbitos.
+
+Testado em 29/12/2026: abrimos e lemos grátis, sem login, assentos manuscritos de batismo e casamento do século XIX em livros paroquiais da Vestfália no Matricula Online, incluindo um batismo que o índice atribuía à sede do distrito e duas falhas de carregamento registradas como leitura parcial.
+
 ### Alemanha: Hesse Renano, da aldeia ao livro da igreja
 Serve quando a família era católica e veio da região de Alzey, Worms e Mainz. O papel daqui costuma dizer só "Alemanha", "Hesse" ou "Prússia". São duas fontes grátis e sem login: uma dá a **aldeia e o navio**, a outra mostra a **página do livro**.
 

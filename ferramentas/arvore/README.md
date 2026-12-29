@@ -47,7 +47,7 @@ A página protege quem está vivo:
 - Marque a pessoa com `"vivo": true`.
 - De quem está vivo, só o nome, o sexo e os irmãos entram na página. Irmão vivo também só leva nome e sexo. Datas, lugares, fatos e textos da ficha ficam de fora.
 - O papel dessa pessoa nos documentos também sai, com um aviso. O documento fica. Se for o registro de nascimento dela, a data continua à vista: o melhor é não incluir esse documento.
-- Se não há notícia da morte e a pessoa nasceu há menos de 110 anos, o programa trata como viva e avisa. Em "entre 1900 e 1950", vale o último ano; "depois de 1900" vale como sem data. Se ela já morreu e você não sabe a data, escreva `"morte": {"texto": "Já morreu"}`.
+- Se não há notícia da morte e a pessoa nasceu há menos de 110 anos, o programa trata como viva e avisa. Em "entre 1900 e 1950", vale o último ano; "depois de 1900" vale como sem data. Se ela já morreu e você não sabe a data, escreva `"morte": {"texto": "Já morreu"}` (não coloque expressões como `"vivo em 1940"` dentro de `morte.texto` quando `morte.ano` for `null`, porque `auditar.py` lê esse ano como data do óbito; lance a presença em vida em `fatos`).
 - O mesmo vale para irmãos, tios e outros parentes.
 
 O botão **Esconder vivos** tira os nomes da tela. Mas eles continuam dentro do arquivo. Para mandar a página a alguém, use a opção abaixo.

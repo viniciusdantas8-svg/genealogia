@@ -94,6 +94,19 @@ Exemplo inventado: o casamento de Bento Jatobá e Rita Curió foi numa segunda, 
 
 Dica de [gustafonciuu](https://github.com/gustafonciuu), na [issue 20](https://github.com/jotage0410/genealogia-brasil/issues/20), testada em duas datas do mesmo casal. Nós refizemos a conta do exemplo.
 
+## Assentos paroquiais em latim: detalhes que mudam a filiação
+Serve ao ler batismos e casamentos católicos europeus em latim, nos séculos XVIII e XIX. Pequenas marcas gramaticais e assinaturas evitam erros de filiação e separações falsas de pessoas.
+
+1. **Observe o singular e o plural em *defuncti*:** `filius defuncti` (no singular) costuma indicar que só o pai já morreu e a mãe segue viva; `defunctorum parentum` (no plural) indica ambos falecidos. Não dê a mãe como morta antes do casamento do filho só por causa do singular.
+2. **Prenome omitido no corpo do texto:** em alguns batismos o padre escreve apenas *filia legitima* ou *filius legitimus*, sem repetir o prenome do bebê no parágrafo. Leia a margem esquerda, o índice alfabético do volume e o nome da madrinha ou do padrinho antes de descartar o assento, e feche a identidade pela data exata com o casamento civil posterior.
+3. **Compare a assinatura original com o texto latim:** o mesmo sobrenome pode alternar forma curta e sufixos regionais ou patronímicos (`-es`, `-els`) ou trocar consoantes (`B`/`P`, `j`/`y`/`ÿ`) entre o casamento, o batismo do filho e a geração seguinte. Compare sempre a assinatura escrita de próprio punho no pé da folha com a grafia do padre antes de tratar duas variantes como pessoas diferentes.
+
+Exemplo inventado: em um casamento de 1815, o padre escreve `filia legitima defuncti Simão Sabiá e Rita Curió`, indicando mãe viva; no batismo da neta em 1816, a noiva aparece com sufixo `-els` no texto do padre, mas o pai dela assina no pé da folha a mesma forma usada no casamento civil de décadas depois.
+
+*Engana:* há padres que omitem a mãe ou usam o singular por descuido, e nem todo contraente ou padrinho sabia assinar. Trate a concordância como pista forte e confirme pelo óbito quando houver dúvida.
+
+Testado em 29/12/2026: em assentos latinos de casamento e batismo de 1806 a 1816 lidos na imagem, a assinatura original no pé da página reunificou uma variante de sobrenome tratada antes como homônimo distinto, e a fórmula no singular apontou corretamente a mãe viva.
+
 ## Tabelas
 Nunca confie no texto automático de uma tabela: ele lê por coluna e embaralha as linhas. Abra a imagem.
 

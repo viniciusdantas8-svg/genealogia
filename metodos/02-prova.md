@@ -149,6 +149,12 @@ Testado em 29/12/2026, com 55 antepassados: a maioria conferiu, alguns divergira
 
 Quando engana: se você mesmo lançou o dado na árvore coletiva, "confere" é a sua própria cópia. Dica de [virgiliojr94](https://github.com/virgiliojr94).
 
+Dois erros frequentes copiados em árvores on-line merecem conferência direta na imagem do livro:
+- **Data exata de casamento ocupada por outro casal:** se a data copiada de uma árvore der zero para o casal buscado, leia mesmo assim o assento daquele dia e número. Em geral ele pertence a outro casal de sobrenome parecido no mesmo livro (contaminação de catálogo ou cópia apressada). Exemplo inventado: uma árvore marca `Simão Jatobá` em 23/11/1852, mas o termo 11 dessa data casa `Simão Jacarandá` com outra noiva.
+- **Dia e mês vazados do casamento para um falso óbito:** quando um óbito primário derrubar o ano de morte listado em árvores on-line, compare o dia e o mês falsos com a data do casamento da mesma pessoa décadas antes. É erro comum de preenchimento em árvores coletivas. Exemplo inventado: o óbito de `Bento Jatobá` aparece em árvores como `18/09/1850`, mas o sepultamento real é de `21/10/1834` e `18/09` veio do casamento dele em `18/09/1806`.
+
+*Engana:* dois casais com nomes parecidos podem casar na mesma semana; confira pais, profissão, testemunhas e moradia antes de descartar. Testado em 29/12/2026, em dois assentos paroquiais europeus lidos na imagem.
+
 ## O zero
 "Não achei" só vale com a lista do que foi procurado: palavras, grafias, anos e livros. Teste a busca com um registro que você sabe que existe, **no mesmo livro ou filme**. Número de filme digitado errado também dá zero, e a tela é igual. Conte quantos registros de um sobrenome comum há naquele ano: sem cobertura, a ausência não diz nada.
 
