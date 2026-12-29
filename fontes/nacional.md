@@ -171,7 +171,57 @@ Lista própria em [metodos/11-imigrantes.md](../metodos/11-imigrantes.md).
 ## Listas de moradores
 - São Paulo: [Maços de População](https://web.arquivoestado.sp.gov.br/web/digitalizado/textual/macos_populacao), 1765 a 1866, parte digitalizada. Casa por casa, com nome, idade, parentesco, cor e ocupação.
 - Minas Gerais: listas nominativas da década de 1830, estudadas pela UFMG (Cedeplar). O endereço da base não abriu no dia da conferência. Há transcrição de 351 lugares no Minhas Origens: veja o [guia de Minas](minas-gerais.md).
-- Recenseamento de 1920: donos de estabelecimentos rurais, por município. Impresso em volumes por estado. Os quatro de Minas estão em PDF pesquisável no IBGE: veja o [guia de Minas](minas-gerais.md). O do Estado do Rio também está lá, só como imagem: veja o [guia do Rio](rio-de-janeiro.md). Também há os de [Santa Catarina](santa-catarina.md), [Rio Grande do Sul](rio-grande-do-sul.md), [Rio Grande do Norte](rio-grande-do-norte.md), [Paraíba](paraiba.md), [Pernambuco](pernambuco.md#agreste-donos-de-terra-em-1920) e [Alagoas](alagoas.md). Do Espírito Santo, há o de [Cachoeiro do Itapemirim](espirito-santo.md).
+- Recenseamento de 1920: o nome de cada dono de sítio e fazenda, município por município. [O volume de cada estado](#donos-de-terra-em-1920-o-volume-de-cada-estado).
+
+### Donos de terra em 1920: o volume de cada estado
+
+O recenseamento de 1º de setembro de 1920 imprimiu o nome de cada dono de sítio e fazenda, com o nome da propriedade ou do lugar. Nas colônias do Sul, o lugar muitas vezes é a **linha** ou a **picada** em que a família morava. Os municípios estão em ordem alfabética. Tudo grátis, sem login.
+
+| Estado | Propriedades | Onde ler |
+|---|---|---|
+| Alagoas | 8.840, em 35 municípios | [Internet Archive](https://archive.org/details/recenseamento1920al) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv15299.pdf). [Guia](alagoas.md) |
+| Bahia | 65.181, em 136 | volume 1, de Abrantes a Curaçá: [Internet Archive](https://archive.org/details/recenseamento1920ba1) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv17715_v1.pdf); 2, de Doutor Seabra a Muritiba: [Internet Archive](https://archive.org/details/recenseamento1920ba2) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv17715_v2.pdf); 3, de Nazaré a Wagner: [Internet Archive](https://archive.org/details/recenseamento1920ba3) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv17715_v3.pdf) |
+| Ceará | 16.223, em 85 | [Internet Archive](https://archive.org/details/recenseamento1920ce) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv17714.pdf) |
+| Distrito Federal, que era a cidade do Rio | 2.088, em 11 distritos. Mais da metade em Guaratiba | [Internet Archive](https://archive.org/details/recenseamento1920df) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv15308.pdf) |
+| Espírito Santo | só achei o de Cachoeiro do Itapemirim | [Guia](espirito-santo.md) |
+| Goiás | 16.634, em 49 | [Internet Archive](https://archive.org/details/recenseamento1920go) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16371.pdf). [Guia](goias.md) |
+| Mato Grosso | 3.484, em 21 | [Internet Archive](https://archive.org/details/recenseamento1920mt) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv15290.pdf) |
+| Minas Gerais | quatro volumes | IBGE. [Guia](minas-gerais.md) |
+| Pará | 26.907, em 54 | [Internet Archive](https://archive.org/details/recenseamento1920pa) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv15300.pdf) |
+| Paraíba | 18.378, em 39 | [Internet Archive](https://archive.org/details/recenseamento1920pb) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv17723.pdf). [Guia](paraiba.md) |
+| Pernambuco | 23.336, em 59 | [Internet Archive](https://archive.org/details/recenseamento1920pe) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16382.pdf). [Guia](pernambuco.md#agreste-donos-de-terra-em-1920) |
+| Rio de Janeiro | o estado, sem a capital | IBGE, só imagem. [Guia](rio-de-janeiro.md) |
+| Rio Grande do Norte | 5.678, em 37 | [Internet Archive](https://archive.org/details/recenseamento1920rn) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv15289.pdf). [Guia](rio-grande-do-norte.md) |
+| Rio Grande do Sul | 124.990, em 71 | volume 1, de Alegrete a Erechim: [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16383_v1.pdf); 2, de Estrela a Passo Fundo: [Internet Archive](https://archive.org/details/recen211920bras) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16383_v2.pdf); 3, de Pelotas a São João do Montenegro: [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16383_v3.pdf); 4, de São José do Norte a Viamão: [Internet Archive](https://archive.org/details/recenseamento1920rs4) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16383_v4.pdf). [Guia](rio-grande-do-sul.md) |
+| Santa Catarina | 33.744, em 34 | [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16381.pdf). [Guia](santa-catarina.md) |
+| Sergipe | 8.202, em 34 | [Internet Archive](https://archive.org/details/recenseamento1920se) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv15309.pdf). [Guia](sergipe.md) |
+
+Não achei na internet os volumes do Acre, do Amazonas, do Maranhão, do Paraná, do Piauí e de São Paulo.
+
+**Estado que não existia ainda:** Mato Grosso do Sul está no volume de Mato Grosso, com Santo Antônio do Rio Madeira, que hoje é Rondônia. Tocantins, Planaltina e Luziânia ("Santa Luzia") estão no de Goiás. Macapá, Mazagão e Amapá ("Montenegro") estão no do Pará.
+
+1. Descubra o município **de 1920**: o sítio pode estar no nome de uma cidade vizinha. O `ferramentas/lugar.py` conta de quem o seu foi separado.
+2. Abra o volume no Internet Archive, clique na lupa e procure **só o sobrenome**, com a grafia da época.
+3. Não veio? **Leia as páginas do município.** O índice, quase sempre no fim do volume, diz em que página ele começa. São poucas: Corumbá tem três, Campo Grande tem doze.
+
+Vale ler mesmo, porque a máquina erra bastante. Peguei uma página de cada volume, li os nomes na imagem e procurei um por um no texto:
+
+| Página de | Vieram, no Internet Archive | Vieram, no PDF do IBGE |
+|---|---|---|
+| Cametá, Pará | 22 de 22 | 19 |
+| São Sebastião do Caí, Rio Grande do Sul, volume 4 | 21 de 22 | 17 |
+| Guaratiba, cidade do Rio | 24 de 28 | 20 |
+| Cachoeira, Bahia, volume 1 | 19 de 23 | 10 |
+| Couto Magalhães e Cristalina, Goiás | 16 de 20 | 12 |
+| Limoeiro, Ceará | 16 de 25 | 18 |
+| Santa Cruz, Rio Grande do Sul, volume 3 | não achei cópia | 13 de 23 |
+| Aquidauana, Mato Grosso | **8 de 47** | **1** |
+
+**Exemplo inventado:** a família veio da "Linha Aroeira", perto de Vila do Cedro. Na lista de Vila do Cedro estão Bento Jatobá, Pedro Jatobá e a viúva Rita Curió, um abaixo do outro, os três na "Linha Aroeira". Vizinho de lista costuma ser vizinho de cerca: procure os três no livro de batismos.
+
+*Engana* porque só mostra quem era dono naquele dia. Quem arrendava, trabalhava para outro ou vendeu antes não aparece. Não traz pais, idade nem cônjuge, e nome igual não prova que é a mesma pessoa. Um zero na busca não prova nada em Mato Grosso, e prova pouco nos outros.
+
+Testado em 29/12/2026.
 
 ## Sites pagos
 MyHeritage, Ancestry e Geneall têm árvores de outras famílias e alguns índices. Olhe o catálogo do Brasil antes de pagar: boa parte é cópia do índice de outro site. Trate como pista.
