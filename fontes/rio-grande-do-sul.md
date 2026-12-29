@@ -250,6 +250,27 @@ Exemplo inventado: o verbete de Bento Jatobá diz que ele era do Faial e dá os 
 
 *Engana* porque é resumo feito muito depois, não o original. Data com `?` está em dúvida no próprio volume. A primeira imagem tem cadeado. Testado em 29/12/2026: li quatro verbetes na imagem, e uma data de morte combinou com um batismo da época. A busca só dentro deste filme, pelo número, deu erro na única tentativa. Dica de [bruschu](https://github.com/bruschu), no [PR 252](https://github.com/jotage0410/genealogia-brasil/pull/252).
 
+**O segundo volume.** A numeração continua no [filme 004433902](https://www.familysearch.org/pt/search/film/004433902), com 191 imagens. Serve para quem morreu entre cerca de 1837 e 1878, e para completar a família de quem já está no primeiro. Na imagem 33 estão os verbetes 1457 a 1464; em outra página, os de 2318 a 2321.
+
+1. Na busca de texto, escreva o nome entre aspas e a palavra Falleceu, com dois eles: `+"Bento Jatobá" +Falleceu`. Preencha também o campo do sobrenome. Os dois volumes aparecem com o mesmo nome, "Genealogies 1760-1879".
+2. Achou o marido? Procure a mulher. O verbete dela pode estar no outro volume, anos depois.
+3. Compare as duas listas de filhos. O genro, o nome de casada ou o posto militar pode estar só em uma.
+
+Exemplo inventado: o verbete de Bento Jatobá, no primeiro volume, dá os pais dele. O da viúva, no segundo, lista os mesmos filhos, um deles agora com o posto de alferes.
+
+*Engana* porque a letra está fraca e a transcrição erra: um filho saiu com nomes diferentes nos dois verbetes. Testado em 29/12/2026: li na imagem o verbete de um marido e o da mulher, um em cada volume. As listas de filhos combinaram, e o óbito dele na igreja também, com um dia de diferença. Não folheei o volume inteiro. Dica de [bruschu](https://github.com/bruschu).
+
+**O índice de nomes.** Fica no [filme 004433860](https://www.familysearch.org/pt/search/film/004433860), com 194 imagens. Mostra em minutos se a pessoa tem verbete, sem depender da busca de texto, que falha. Serve também para achar a mulher pelo marido.
+
+1. Procure pelo primeiro nome, na grafia antiga: Ignacio, Izidoro, Ignez. Os Ignacios estão nas imagens 83 e 84. Os sobrenomes não seguem ordem: leia a lista inteira daquele nome.
+2. `c/c` quer dizer casado com. O número no fim é o do verbete.
+3. Do 1 a cerca de 78, o verbete está no fim deste mesmo filme do índice, sem transcrição: a imagem 182 traz os de 12 a 17. De cerca de 80 a 1201, pelo menos, está no filme 005893611. Do 1457 em diante, no 004433902. Entre um e outro, veja os dois.
+4. Dentro dos trechos que vi, os números seguem a ordem das imagens. Abra uma página, veja o número e vá para a frente ou para trás.
+
+Exemplo inventado: "Bento Jatobá c/c Maria Curió. 456" leva ao verbete 456, que pode ser o dela, com os filhos e os netos.
+
+*Engana* porque filho e neto citados dentro do verbete podem não estar no índice. As imagens 13 a 82 e as do fim não têm transcrição, e a busca de texto não as acha. A primeira imagem tem cadeado. Testado em 29/12/2026: li parte do índice na imagem e as letras de I a X na transcrição, e os números levaram aos verbetes certos. Dica de [bruschu](https://github.com/bruschu).
+
 ### Novo Hamburgo: casamentos do cartório de 1942 a 1951, pela transcrição
 Serve para achar casamento que a busca por nome não mostra, e irmãos, pelos pais do noivo. O papel costuma trazer o nascimento dos noivos, os pais e onde eles moravam.
 
