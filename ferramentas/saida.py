@@ -1,20 +1,28 @@
-"""Faz a saída dos scripts chegar com os acentos certos, também no Windows.
+"""Preserva a acentuação na saída dos scripts, inclusive no Windows.
 
-No Windows, quando quem lê a saída é outro programa (o terminal do Claude, um "> lista.txt"), o Python escreve na
-tabela de letras antiga do sistema. "Ofélia" chega quebrada, e um nome com letra que não existe nessa tabela, como
-o polonês "Władysław", derruba o script no meio. No Mac e no Linux já sai certo, e nada muda.
+Ao redirecionar a saída para outro programa ou arquivo no Windows,
+a codificação padrão pode corromper nomes como "Ofélia" ou impedir
+a escrita de "Władysław". Configure os canais antes da primeira mensagem.
 
-Todo script chama isto antes de começar:
-
+Exemplo:
     if __name__ == "__main__":
         from saida import acentos
+
         acentos()
         main()
 """
+
+from __future__ import annotations
+
 import sys
 
 
-def acentos():
+def acentos() -> None:
+    """Configura a saída padrão e a de erros para usar UTF-8.
+
+    Mantém os canais que não oferecem o método reconfigure.
+    """
     for canal in (sys.stdout, sys.stderr):
-        if hasattr(canal, "reconfigure"):
-            canal.reconfigure(encoding="utf-8", errors="replace")
+        reconfigurar = getattr(canal, "reconfigure", None)
+        if callable(reconfigurar):
+            reconfigurar(encoding="utf-8", errors="replace")
