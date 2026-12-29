@@ -370,8 +370,9 @@ def anos_do_resumo(texto):
     todos = [int(a) for a in re.findall(ano, t)]
     if not todos:
         return None, None
-    fim = re.search(r"\b(?:morr|falec)\w*[^,;.]*", t, re.I)
-    outro = re.match(r"\W*(?:(?:já )?(?:morr|falec)|citad|casad|casou|viveu|vivia)", t, re.I)
+    morrer = r"(?:morr(?:e|eu|em|er|era|eram|endo|ia|iam|id[oa]s?)|falec\w*)\b"  # só o verbo: Morretes e Morrinhos são cidades
+    fim = re.search(rf"\b{morrer}[^,;.]*", t, re.I)
+    outro = re.match(rf"\W*(?:(?:já )?{morrer}|citad|casad|casou|viveu|vivia)", t, re.I)
     faixa = re.search(rf"({ano})\??\s*(?:a|até|-|\u2013)\s*(?:(?:por volta|cerca|antes|depois) de |após |c\. ?)?({ano})", t)
     no_fim = [int(a) for a in re.findall(ano, fim.group())] if fim else []
     if no_fim:

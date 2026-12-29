@@ -19,7 +19,8 @@ DESCENDENTES = ('conjuge', 'filhos')  # só a pessoa da posição 1 tem
 NIVEIS = {'provado', 'certo', 'provavel', 'familia', 'pista'}
 DE = {4: 'avô, pai do pai', 5: 'avó, mãe do pai', 6: 'avô, pai da mãe', 7: 'avó, mãe da mãe'}
 ESCONDIDO = 'Pessoa viva'
-MORTE = re.compile(r'\bmorr|\bfalec|\bóbito|\bfoi enterrad|\bfoi sepultad|†', re.I)
+# Só o verbo: Morretes, Morrinhos e Morro do Chapéu são cidades, e não notícia de morte
+MORTE = re.compile(r'\bmorr(?:e|eu|em|er|era|eram|endo|ia|iam|id[oa]s?)\b|\bfalec|\bóbito|\bfoi enterrad|\bfoi sepultad|†', re.I)
 NASCEU = re.compile(r'(?:[oa] )?(?:registrad|batizad|nascid|recém|beb[êé]|criança)', re.I)  # papel de quem o registro é
 SEM_NOTICIA = re.compile(r'não (?:se sabe|sabemos|há notícia)|sem notícia|se (?:já )?morreu|não (?:morreu|faleceu)', re.I)
 _COMECO = r'\W*(?:(?:nasceu|nascid[oa]|batizad[oa]|registrad[oa])\s+)?'

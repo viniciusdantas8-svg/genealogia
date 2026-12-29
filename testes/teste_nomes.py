@@ -208,6 +208,8 @@ class Lista(Base):
             "morreu em 1950": (None, 1950), "batizado em 1890": (1890, None), "citado em 1900": (None, None),
             "1901, morreu bebê": (1901, 1901), "nasceu em 1850, casou em 1875": (1850, None),
             "citada de 1860 a 1870": (None, None), "batizada em 1868, morreu em 1940": (1868, 1940), "": (None, None),
+            "nasceu em Morretes em 1950": (1950, None), "nasceu em 1950 no Morro do Chapéu": (1950, None),
+            "nasceu em Morrinhos em 1890, morreu em 1940": (1890, 1940),
         }.items():
             self.assertEqual(nomes.anos_do_resumo(texto), esperado, texto)
 

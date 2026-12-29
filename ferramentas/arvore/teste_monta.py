@@ -203,6 +203,14 @@ class Vivos(Base):
         self.assertEqual([x['vivo'] for x in d['pessoas'][1]['irmaos']], [True, True, False])
         self.assertEqual(['nota' in x for x in d['pessoas'][1]['irmaos']], [False, False, True])
 
+    def test_cidade_que_comeca_como_morreu_nao_e_noticia_de_morte(self):
+        for anos in ('nasceu em Morretes em 1950', 'nasceu em 1950 no Morro do Chapéu', 'nasceu em Morrinhos, 1950'):
+            self.assertTrue(self.situacao(anos=anos)[0], anos)
+        irmaos = [{'nome': f'Irmão{i} Jequitibá', 'sexo': 'M', 'anos': 'nasceu em 1950', 'nota': n} for i, n in enumerate(('Mora em Morro Agudo.', 'Morreu em Morretes.'))]
+        self.grava(pessoas={'pessoas': [{'pos': 1, 'nome': 'Clara Sabiá', 'vivo': True}, {'pos': 2, 'nome': 'Renato Jequitibá', 'nivel': 'certo', 'anos': '1920 a 2001', 'irmaos': irmaos}]})
+        _, d, _, _ = self.monta()
+        self.assertEqual([(x['vivo'], 'nota' in x) for x in d['pessoas'][1]['irmaos']], [(True, False), (False, True)])
+
     def familia_com_tios(self):
         self.grava(pessoas={'pessoas': [
             {'pos': 1, 'nome': 'Clara Sabiá', 'sexo': 'F', 'vivo': True, 'irmaos': [{'nome': 'Breno Sabiá', 'sexo': 'M', 'vivo': True}]},
