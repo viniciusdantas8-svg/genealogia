@@ -146,6 +146,20 @@ Testado em 29/12/2026: li cada lei no site oficial. Ainda não pedi uma escritur
 ## Certidão que dá outro avô
 Quando a certidão de um irmão traz um avô diferente, não troque a árvore na hora. Compare os sobrenomes: se o "avô" tem o sobrenome de solteira da avó, pode ser o pai dela. Aí o papel trocou o avô pelo bisavô.
 
+### Duas certidões do mesmo ato, dois sobrenomes para o avô
+
+A mesma certidão, pedida duas vezes em anos diferentes, pode voltar com filiações diferentes. Quem copia o assento à mão troca uma palavra sem perceber, e o erro passa para as cópias seguintes.
+
+1. Não escolha entre as duas. Peça o **inteiro teor**, que copia o assento como está no livro.
+2. Procure o **óbito** da própria pessoa: ele repete a filiação por outro caminho e costuma desempatar.
+3. Compare também o número da folha. Se as duas discordarem, peça pelo **termo e pela data**, que mudam menos que a folha, e confie na folha que dois papéis independentes repetem.
+
+Exemplo inventado: a certidão de 1969 do casamento de Bento Jatobá diz que ele é filho de "Simão Ipê Jatobá"; a de 2009, do mesmo livro e do mesmo termo, diz "Simão Ipê de Souza". Uma marca a folha 188, a outra, 118.
+
+*Engana* quando o sobrenome que apareceu é o da mãe ou o do avô materno: aí pode não ser erro de cópia, e sim o escrivão pegando outro nome da mesma família. E a certidão mais antiga costuma estar mais perto do livro, mas não sempre: a de 1969 pode ser uma cópia de cópia.
+
+Testado em 29/12/2026: li, na imagem, duas certidões de um mesmo casamento de 1950, tiradas em 1969 e em 2009. Elas dão sobrenomes diferentes para o pai do noivo e folhas diferentes para o mesmo termo. O inteiro teor **ainda não foi pedido**, então não sei qual das duas está certa.
+
 ## Pai em branco no nascimento
 Só a mãe no papel, ou "filho ilegítimo", não quer dizer que ninguém sabia quem era o pai. Muitas vezes era a regra do cartório:
 
