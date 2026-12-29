@@ -283,6 +283,17 @@ A Diocese de São Pedro do Rio Grande do Sul (Porto Alegre) foi criada em **1848
 
 Para famílias de origem **alemã e pomerana**, grande parte dos registros do século 19 e início do 20 está nas comunidades da **Igreja Evangélica de Confissão Luterana (IECLB)** ou da **Igreja Evangélica Luterana do Brasil (IELB)**, e não nos livros católicos. Muitos assentos antigos estão escritos em alemão (às vezes em caligrafia gótica *Kurrent*).
 
+### Noroeste e Alto Jacuí: que paróquia atendia o lugar naquele ano
+A igreja da cidade de hoje pode ser mais nova que o registro. Nesse caso, o batismo ou o casamento está no livro da paróquia que atendia antes. A Diocese de Cruz Alta conta essa história, paróquia por paróquia.
+
+1. Abra o [histórico das paróquias](https://diocesecruzalta.com.br/historico-das-paroquias.html) e procure o nome da cidade com Ctrl+F.
+2. Leia o **Resumo**: ano da capela ou do curato, ano da paróquia, de qual paróquia ela saiu e a que diocese pertenceu.
+3. Procure o registro no livro da paróquia que existia naquele ano. Não achou na internet? A [cúria](https://diocesecruzalta.com.br/curia-diocesana) tem um setor chamado "Batistérios e arquivos": pergunte onde está o livro.
+
+Exemplo inventado: Bento Jatobá casou em Espumoso em 1920. A paróquia dali é de 1935 e saiu da de Soledade. O casamento se procura nos livros de Soledade.
+
+*Engana* porque a página não diz quais livros sobreviveram, e uma capela podia ter livro próprio antes de virar paróquia. Leia também o texto abaixo do Resumo: em Ajuricaba, um dá a paróquia em 1916 e o outro em 1919. Só cobre a diocese de hoje. Testado em 29/12/2026: as duas páginas abriram sem login; o pedido à cúria **não foi testado**. Dica de [Avila237](https://github.com/Avila237).
+
 ### Evangélicos de São Leopoldo: livros já traduzidos
 Família alemã evangélica do Vale do Sinos não está nos livros católicos. Há livros que trazem os registros da comunidade já em português. O catálogo do FamilySearch mostra três:
 
