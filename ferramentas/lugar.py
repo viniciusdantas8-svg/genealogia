@@ -61,16 +61,24 @@ def chave(nome):
     return s
 
 
+def sigla_uf(texto):
+    """"SP", "sp" ou "São Paulo" viram "SP". Se não for estado do Brasil, devolve ""."""
+    t = " ".join(str(texto or "").split())
+    if not t:
+        return ""
+    return t.upper() if t.upper() in UFS else next((s for s, n in UFS.items() if chave(n) == chave(t)), "")
+
+
 def separa(texto, uf=""):
     """"Votorantim, SP", "Votorantim (São Paulo)" ou "Votorantim/SP" viram ("Votorantim", "SP")."""
     t = " ".join(str(texto or "").split())
+    uf_norm = sigla_uf(uf) or " ".join(str(uf or "").split()).upper()
     m = re.fullmatch(r"(.+?)\s*(?:[,/(]|\s-|-\s|\s–)\s*([^,/()]+?)\)?", t) or re.fullmatch(r"(.+?) ([A-Z]{2})", t)
     if m:
-        fim = m[2].strip()
-        achado = fim.upper() if fim.upper() in UFS else next((s for s, n in UFS.items() if chave(n) == chave(fim)), "")
+        achado = sigla_uf(m[2])
         if achado:
-            return m[1].strip(" ,"), uf.upper() or achado
-    return t, uf.upper()
+            return m[1].strip(" ,"), uf_norm or achado
+    return t, uf_norm
 
 
 # ---------- a tabela de 1872 a 2010 ----------
@@ -581,22 +589,25 @@ def escolhe(achados):
 
 def sem_achar(nome, uf):
     nome, uf = separa(nome, uf)
+    estado_nome = UFS.get(uf, "")
     nomes = {chave(m["nome"]): f"{m['nome']} ({m['uf']})" for m in tabela().values() if not uf or m["uf"] == uf}
     perto = [nomes[k] for k in difflib.get_close_matches(chave(nome), nomes, 4, .8)]
     return [f"Não achei \"{nome}\"{' em ' + uf if uf else ''} entre os municípios, as vilas e os nomes antigos de município."] + \
         ([f"  Nome parecido: {', '.join(perto)}."] if perto else []) + \
         ["  Pode ser povoado, fazenda ou nome antigo de distrito, que a tabela não tem. Descubra a cidade de hoje e rode de novo com ela:",
-         f"  procure na internet \"{nome}\" com a palavra município{' e ' + UFS[uf] if uf else ' e o estado'}, e confira no texto do IBGE se o nome antigo está lá."]
+         f"  procure na internet \"{nome}\" com a palavra município{' e ' + estado_nome if estado_nome else ' e o estado'}, e confira no texto do IBGE se o nome antigo está lá."]
 
 
 def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("lugar", help='cidade, vila ou nome antigo, de preferência com o estado: "Votorantim, SP"')
-    a.add_argument("--uf", default="", help="sigla do estado")
+    a.add_argument("--uf", default="", help="sigla ou nome do estado")
     a.add_argument("--ano", type=int, nargs="+", help="ano do papel, ou mais de um")
     a.add_argument("--so-tabela", action="store_true", help="não acessa a internet")
     a.add_argument("--texto", action="store_true", help="mostra o texto do IBGE inteiro")
     o = a.parse_args(argv)
+    if o.uf and not sigla_uf(o.uf):
+        a.error(f"estado desconhecido: {o.uf}. Use a sigla (como SP ou MG) ou o nome do estado")
     if o.ano and not all(1500 <= x <= HOJE for x in o.ano):
         a.error(f"o ano tem que estar entre 1500 e {HOJE}")
     achados = acha(o.lugar, o.uf)

@@ -222,6 +222,19 @@ class Comando(unittest.TestCase):
         with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
             roda("Votorantim, SP", "--ano", "193")
 
+    def test_uf_por_extenso_e_estado_desconhecido(self):
+        self.assertEqual(lugar.separa("Votorantim", "São Paulo"), ("Votorantim", "SP"))
+        self.assertIn("Sorocaba", roda("Votorantim", "--uf", "São Paulo", "--ano", "1930", "--so-tabela"))
+        with self.assertRaises(SystemExit) as c:
+            roda("Vitorantim", "--uf", "São Paulo", "--so-tabela")
+        self.assertIn("Votorantim (SP)", str(c.exception))
+        err = io.StringIO()
+        with self.assertRaises(SystemExit) as c, contextlib.redirect_stderr(err):
+            roda("Votorantim", "--uf", "XX", "--so-tabela")
+        self.assertNotEqual(c.exception.code, 0)
+        self.assertIn("estado desconhecido", err.getvalue())
+        self.assertIn("e o estado", "\n".join(lugar.sem_achar("Vila Inventada", "XX")))
+
 
 if __name__ == "__main__":
     unittest.main()
