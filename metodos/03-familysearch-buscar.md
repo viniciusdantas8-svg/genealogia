@@ -573,6 +573,17 @@ Exemplo inventado: às 14h40 a busca por Bento Jatobá deu 429. Você anota "429
 ## Porta fechada
 **Antes de desistir, pule da Imagem 1 para a Imagem 2.** Em muitos livros paroquiais abertos por **Imagens**, a Imagem 1 é só a placa preta de identificação do microfilme e mostra "Imagem com restrição" (e, com `?view=fullText`, não abre o painel **Transcrição** ali), enquanto da Imagem 2 até o fim todas as folhas manuscritas abrem grátis em casa, com transcrição (testado em dois volumes do século 19 em 28/12/2026). Se a Imagem 2 e uma folha do meio também mostrarem cadeado, aí o livro está mesmo fechado. Dica de [davimaciel1](https://github.com/davimaciel1), no [PR 187](https://github.com/jotage0410/genealogia-brasil/pull/187).
 
+**Não aparece onde digitar o número da imagem? Entre pela busca por nome.** Serve quando você abre o livro pela lista da coleção e a tela só mostra "Imagem com restrição", sem o campo "Imagem N de 400".
+
+1. Na [busca de registros](https://www.familysearch.org/pt/search/record/results), escolha a mesma coleção. Ponha um sobrenome muito comum, o lugar e um ano do meio do livro.
+2. Clique na câmera ("Ver a imagem") de um resultado. O livro abre no meio. Confira o título.
+3. Quer a tela da coleção, com a tabela de nomes embaixo? Apague o que vem depois do `?` no endereço e escreva `cc=` e o número da coleção. Exemplo: `?cc=2177298`, da igreja de Sergipe.
+4. Digite outro número no campo "Imagem" e folheie a partir dali, até a imagem 2.
+
+Exemplo inventado: o livro de enterros de 1912 a 1923 dá "Imagem com restrição". A busca por "Jesus", com morte em 1915, abre a imagem 96. Dali se chega ao enterro de Bento Jatobá, em 1913.
+
+*Engana* porque só funciona em livro com índice por nome, e em outros livros o cadeado cobre páginas de verdade. A cidade pode vir trocada: um dos livros de Simão Dias aparece como "Estância". E a tabela falha: numa linha ela deixou os pais de fora e trocou dias por anos. Achou a linha, leia a página. Testado em 29/12/2026, em dois livros de óbitos de Simão Dias, em Sergipe, de 1912 a 1933: só a imagem 1 estava fechada, e abriram as de 2 a 400.
+
 Imagem realmente fechada ou com aviso de acesso limitado se vê num [centro FamilySearch](https://www.familysearch.org/pt/centers/locator), de graça. Anote filme, item e número da imagem, junte várias e ligue antes de ir. Não tente adivinhar o texto testando palavras na busca.
 
 **Achar o centro mais perto.** A [lista de centros do Brasil](https://locations.familysearch.org/en/br) está em inglês. Abra o estado e depois a cidade: vem o endereço e, às vezes, o telefone. Use a lista, e não a busca por texto: em 28/12/2026 a busca deu zero numa cidade que tem cinco centros na lista. Antes de ir, ligue e pergunte o horário e se aquele filme abre ali, porque nem todo centro abre todo filme. Testamos a lista, não a visita. Dica de [rckmath](https://github.com/rckmath). O endereço veio deste [apanhado de Dan Munz](https://gist.github.com/danmunz/85b7725536aed8730d5b7f25018d78c2), que cita anihakutin/genealogy-research-skill.
