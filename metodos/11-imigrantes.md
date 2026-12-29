@@ -102,6 +102,8 @@ O [CISEI](https://www.ciseionline.it) é um centro de estudos de Gênova. Ele te
 
 Testado em 29/12/2026: um sobrenome italiano comum, com **Brasile** marcado, trouxe 2.586 nomes, entre eles crianças de 1 ano. Das duas fichas abertas na busca, uma tinha o grupo familiar vazio, e a outra, só o chefe. Dica de [jaopanes](https://github.com/jaopanes), no [PR 257](https://github.com/jotage0410/genealogia-brasil/pull/257).
 
+**Escreva o sobrenome inteiro.** O CISEI não procura por pedaço, e não avisa: um pedaço do sobrenome dá "Nessun nominativo", como se não houvesse ninguém. Faça uma busca para cada grafia inteira, com letra dobrada e sem, e com a vogal do fim trocada. Exemplo inventado: para Jatobello, busque também Jatobelo e Giatobello; "Jatobel" não serve. No Museu da Imigração é o contrário: lá o pedaço ajuda. *Engana* porque a mulher pode estar com o sobrenome de solteira. Testado em 29/12/2026, com **Brasile** marcado: "Ferrar" deu zero e "Ferrari", 1.730 nomes. Dica de [Lzocatelli](https://github.com/Lzocatelli).
+
 **Formulário antigo (`portomondo/ricerca.asp`):** em 29/12/2026, o endereço `ciseionline.it/portomondo/ricerca.asp` devolveu "nenhum nominativo" até para um sobrenome muito comum (`Rossi`). Antes de anotar zero em qualquer buscador de embarque ou desembarque, faça o teste de controle com `Rossi` (Itália) ou `Silva` (Brasil e Portugal): veja o caminho 137 de [01-caminhos.md](01-caminhos.md).
 
 ## Lá fora
