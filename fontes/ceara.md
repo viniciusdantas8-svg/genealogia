@@ -58,6 +58,18 @@ Parte desses papéis já está no FamilySearch, fora da busca por nome. Servem q
 
 Procure também o sobrenome dos irmãos. O noivo que falta pode não estar na caixa, e o processo do irmão traz o pai e a mãe.
 
+**O nascimento só abre em centro da FamilySearch? Procure a certidão dentro da habilitação.** Quem ia casar no civil entregava prova de idade, e às vezes ela é uma certidão de nascimento completa, com os quatro avós. A imagem do livro pode estar fechada, e a cópia da caixa, aberta.
+
+1. No índice do registro civil, veja se o nascimento da pessoa, ou o de um irmão, traz o aviso de que a imagem só abre em centro ou biblioteca afiliada.
+2. Descubra em que ano cada irmão casou no civil.
+3. Abra a caixa desse ano, pelos passos acima, e procure a folha impressa com o título "Certidão de nascimento".
+4. Anote o livro e a folha que ela cita, quem pediu e a data em que foi passada.
+5. Ficou guardada com outro noivo? As imagens estão fora de ordem: olhe também as folhas de antes e de depois.
+
+Exemplo inventado: o nascimento de Rita Curió, de 1902, aparece no índice, mas a imagem está fechada. O irmão, Bento, casou em 1931. Na caixa de 1931 está a certidão dele, pedida pela mãe em 1929, com os quatro avós dos dois.
+
+*Engana* porque a certidão é cópia, e muitas saíram de registro feito décadas depois do parto: os avós são o que o declarante disse naquele dia. E nem todo processo tem certidão; em muitos há só uma declaração. Testado em 29/12/2026, em um caso de Acaraú: a certidão abriu e foi lida na imagem, enquanto o nascimento de dois irmãos só abria em centro da FamilySearch. Chegamos a ela pela aba Fontes de uma ficha da árvore coletiva, e não folheando a caixa.
+
 Exemplo inventado: o casamento de Bento Jatobá na igreja só diz que ele era viúvo. Na caixa do cartório, a folha em que os noivos declaram a filiação traz o pai, a mãe e onde o pai morreu.
 
 Engana quando:
