@@ -271,6 +271,20 @@ Exemplo inventado: `%2BCurió` no filme 005349009 traz só os casamentos em que 
 
 *Engana* porque é letra de mão, e a transcrição erra nomes: zero não prova ausência. "Faça sua busca novamente" é erro do site, não é zero. Não vi livro de casamento aberto depois de maio de 1951. Quem casou nesses anos pode estar vivo: use só para quem já morreu. Testado em 29/12/2026, com nomes comuns como controle: tentei nove filmes, os sete da tabela e mais dois, e voltou resultado em sete. Leia o zero com cuidado. Dica de [bruschu](https://github.com/bruschu), no [PR 252](https://github.com/jotage0410/genealogia-brasil/pull/252).
 
+### TJRS: do número antigo na margem ao processo
+O óbito ou o casamento tem na margem uma correção de nome feita por juiz? A anotação costuma citar o número do processo. Ali podem estar as certidões que a família juntou.
+
+1. Copie da margem o número, a comarca, a vara e a data da sentença.
+2. No [Portal do TJRS](https://www.tjrs.jus.br), abra a consulta processual e a busca avançada. Ponha o número antigo e a comarca. Não pede login.
+3. Anote o número novo (CNJ), a vara, as datas e a situação. A consulta não mostra os documentos.
+4. Peça a cópia à vara de origem. O contato está na página do Balcão Virtual do tribunal.
+
+Exemplo inventado: na margem do óbito de Bento Jatobá está "nome retificado por sentença de 1990, processo 1234, comarca de Vila do Ipê". A consulta por esse número dá a vara, e o pedido vai para lá.
+
+*Engana* porque nem toda anotação traz o número, e a cópia pode depender de autorização do juiz. O processo pode citar parentes vivos: não divulgue.
+
+Testado em 29/12/2026, com um número antigo: vieram o número novo, a vara, as datas e a situação. A cópia foi pedida à vara no mesmo dia e **ainda não houve resposta**: o tribunal está em recesso até 06/01/2027. Dica de [Avila237](https://github.com/Avila237).
+
 ## Presencial
 
 **Arquivo Público do Estado do Rio Grande do Sul (APERS)**, em Porto Alegre ([apers.rs.gov.br/pesquisa-no-acervo](https://www.apers.rs.gov.br/pesquisa-no-acervo)). Reúne livros originais de tabelionatos, inventários judiciais e grande acervo de registro civil antigo recolhido de cartórios do estado.
