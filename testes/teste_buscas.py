@@ -151,6 +151,20 @@ class Diario(unittest.TestCase):
         self.assertIn("Fechou", self.anotar(onde="FamilySearch, filme 4900000", li="imagens 11 a 20"))
         self.assertIn("Nada pela metade", self.roda("faltando"))
 
+    def test_mesma_busca_em_outro_lugar_nao_fecha_a_primeira(self):
+        solta = dict(onde="FamilySearch", como="busca", li="")
+        self.anotar(**solta)
+        self.assertNotIn("Fechou", self.anotar(**solta, lugar="Vila do Cedro", resultado="achei o batismo"))
+        self.assertIn("ZERO SEM TESTE: 1", self.roda("faltando"))
+        self.assertIn("2 busca(s)", self.roda("placar"))
+        self.assertIn("Fechou", self.anotar(**solta, lugar="Villa do Ipê, BA", teste="Rita Curió"))
+        self.assertIn("Nada pela metade", self.roda("faltando"))
+
+    def test_numero_do_filme_vale_mais_que_o_lugar(self):
+        self.anotar(li="imagens 1 a 30", falta="31 a 50")
+        self.assertIn("Fechou", self.anotar(lugar="Matriz de Santa Rita", li="imagens 31 a 50"))
+        self.assertIn("Nada pela metade", self.roda("faltando"))
+
     def test_dia_retroativo_nao_reabre_busca_mais_recente(self):
         self.anotar(dia="2026-12-20", li="imagens 1 a 50")
         self.anotar(dia="2026-12-10", li="imagens 1 a 20", falta="21 a 50")

@@ -16,7 +16,8 @@ Uso:
   python3 buscas.py placar
 
 Leu o resto depois? Anote de novo com o mesmo livro, nome, anos e modo, sem
---falta. A linha nova fecha a velha.
+--falta. A linha nova fecha a velha. Busca sem número de filme só fecha
+outra do mesmo --lugar.
 
 O site falhou? Ponha em --resultado o que ele disse, como "429", "sessão vencida"
 ou "Faça sua busca novamente". A busca não conta como feita e fica em "refazer".
@@ -145,15 +146,28 @@ def site_de(onde):
     return tuple(sorted(achados))
 
 
+def numeros_do_livro(x):
+    """O número do filme ou do livro. Ele diz sozinho qual é o livro."""
+    return [p for p in pedacos(x["onde"]) if p.isdigit() and len(p) > 4]
+
+
 def chave(x):
     """Mesmo livro, mesmo nome, mesmos anos, mesmo modo: a linha mais nova vale."""
-    onde = [p for p in pedacos(x["onde"]) if p.isdigit() and len(p) > 4] or pedacos(x["onde"])
+    onde = numeros_do_livro(x) or pedacos(x["onde"])
     return tuple(tuple(sorted(map(som, p))) for p in (onde, pedacos(x["procurei"]))) + (periodo(x["anos"]), limpo(x["como"]))
 
 
+def outro_lugar(a, b):
+    """As duas buscas dizem o lugar, e não é o mesmo? "Vila do Ipê" e "Vila do Ipê, BA" são um só."""
+    la, lb = (set(map(som, pedacos(x["lugar"]))) for x in (a, b))
+    return bool(la and lb) and not (la <= lb or lb <= la)
+
+
 def mesmo_alvo(a, b):
-    """Mesma chave, separando apenas quando ambos citam sites conhecidos e diferentes."""
+    """Mesma chave, separando quando ambos citam sites conhecidos e diferentes ou, sem número de livro, lugares diferentes."""
     if chave(a) != chave(b):
+        return False
+    if not numeros_do_livro(a) and outro_lugar(a, b):
         return False
     sa, sb = site_de(a["onde"]), site_de(b["onde"])
     return not sa or not sb or bool(set(sa) & set(sb))
