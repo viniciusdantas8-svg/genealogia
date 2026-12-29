@@ -114,6 +114,18 @@ Exemplo inventado: Joana, filha de Bento Jatobá, batizada em 1918, não está n
 
 *Engana* porque só traz um dos pais, e o lugar aparece como "Estância" na busca de Imagens. Não estar no índice não prova que não houve batismo. Testado em 29/12/2026: lidas as imagens 342 a 349 e 383 a 402. O resto não foi folheado. Dica de [jadsonalmeidac2-netizen](https://github.com/jadsonalmeidac2-netizen), no [PR 243](https://github.com/jotage0410/genealogia-brasil/pull/243).
 
+### Simão Dias: índice de batismos de 1914 a 1922, com pai e mãe
+Outro caderno da mesma paróquia, com 200 imagens. Traz a criança, **o pai e a mãe**, o livro e a folha, por ano e por letra. Serve para separar crianças de nome igual, porque o índice de 1900 a 1924 só dá um dos pais.
+
+1. Entre na conta grátis e abra a [coleção da igreja de Sergipe](https://www.familysearch.org/pt/search/collection/2177298). Nas imagens, escolha Simão Dias, de novo Simão Dias, e "Índice de batismos 1914-1922".
+2. Ache o ano no alto da página da direita, depois a letra do nome da criança.
+3. Leia a coluna Filiação: "Jé" é José e "Mª" é Maria.
+4. Vai conferir no índice de 1900 a 1924? Some um ao número do livro. A folha é a mesma.
+
+Exemplo inventado: "Rita, Jé Jatobá e Mª Curió, livro 18, folha 40" aqui é a Rita do livro 19, folha 40, no outro índice.
+
+*Engana* porque começa na letra E de 1914 e acaba na J de 1922. As imagens 68 e 69 (letra D de 1917) não abrem, e delas a seta não passa: digite outro número a partir de uma página que abre. Não estar no índice não prova que não houve batismo. O índice irmão, de 1872 a 1931, abriu até a imagem 114, que está em 1882; as nove que testei adiante estavam fechadas. Testado em 29/12/2026: folheadas as outras 198 imagens atrás de um casal. A soma do livro bateu em duas crianças.
+
 ## Cuidados daqui
 - **Simão Dias já se chamou Anápolis**, de 1912 até o fim de 1943 ([ficha do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/sergipe/simaodias.pdf)). Papel dessa época que diz "Anápolis" pode ser daqui, e não de [Goiás](goias.md).
 - O título do processo no acervo do Tribunal nem sempre traz todos os herdeiros.
