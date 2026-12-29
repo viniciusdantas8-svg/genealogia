@@ -395,6 +395,27 @@ Exemplo inventado: ninguém sabe de onde veio Bento Curiolo. A busca só por `Cu
 
 Testado em 23/12/2026, no navegador, sem login. Um sobrenome raro trouxe 75 resultados, a maioria em três comuni do nordeste, e entre eles um filho já conhecido do casal procurado. Vimos esse só no índice. Num comune do norte, o nome deu zero, e o portal também não mostrou livro nenhum de lá. No comune vizinho havia casamentos de 1866 a 1868 e nada de 1869 a 1876; lemos os sete atos de um ano e o índice dos outros dois, e o casal não apareceu. As regras de publicação e a quem escrever, só lemos: não fizemos nenhum pedido. Dica de [guiqui-24](https://github.com/guiqui-24).
 
+### Itália: o arquivo do comune, quando o Antenati não tem o livro
+O [Portale Antenati](https://antenati.cultura.gov.it) mostra livros guardados nos arquivos de Estado. O comune tem os dele, e o arquivo histórico municipal pode guardar mais do que nascimentos: o cadastro de moradores e a lista de quem foi embora.
+
+| Peça | Em italiano | O que pode trazer |
+|---|---|---|
+| Cadastro de moradores | *registro di popolazione*, *foglio di famiglia* | a casa inteira numa folha: pais, filhos, datas, mudanças |
+| Saídas | *registro di emigrazione* | quem saiu, quando e para onde |
+| Alistamento | *lista di leva* | o homem pelo ano de nascimento, com os pais |
+
+1. Descubra onde está o arquivo histórico. Ele pode ficar na biblioteca da cidade, e não na prefeitura. Busque na internet `"archivio storico" comune di NOME`. Há portais por região, como os da [Emilia-Romagna](https://archivi.ibc.regione.emilia-romagna.it/) e da [Lombardia](https://www.lombardiabeniculturali.it/archivi/).
+2. Na ficha do arquivo, procure *Stato civile*, *Anagrafe*, *Censimento* e *Leva*, com os anos. Veja se há *inventario*.
+3. Escreva pedindo a família, e não só uma certidão: nomes, ano aproximado, nome dos pais e quando devem ter saído.
+4. Peça em separado ao arquivo de Estado da província a *lista di leva*. Os *ruoli matricolari* (ficha de quem serviu) podem estar em outra província: leia o guia do arquivo. O de [Bolonha](https://archiviodistatobologna.it/wp-content/uploads/2024/05/GUIDA-RICERCHE-ANAGRAFICHE-E-MILITARI.pdf), por exemplo, guarda também os de um distrito vizinho, conta os anos pela **classe de nascimento** e limita os nomes por pedido.
+5. Pegue o e-mail na página oficial de hoje. Endereço PEC é o correio certificado italiano, e a mensagem de um e-mail comum pode voltar: procure também o e-mail ordinário.
+
+Exemplo inventado: Bento Curiolo nasceu em 1870 e o comune não tem livro no portal. No arquivo da cidade, a folha da família traz Bento, a mulher Rita e um filho de dois anos, com a nota "Brasile, 1896".
+
+*Engana:* quem emigrou criança pode não estar no alistamento. O registro de saída pode faltar ou não dizer o país. E a ficha do arquivo diz que a série existe, não que a sua família está nela.
+
+O que testamos, em 29/12/2026: lemos a ficha do arquivo de um comune do norte sem livros no Antenati, com registro civil e cadastro de moradores desde 1866 e alistamento desde 1843, e o guia de Bolonha. **Ainda não recebemos resposta de nenhum pedido.** Dica de [Avila237](https://github.com/Avila237).
+
 ### Itália: em que província começar, pelo mapa de sobrenomes
 Serve quando a família só lembra do sobrenome, e para comparar grafias. O [Cognomix](https://www.cognomix.it/mappe-dei-cognomi-italiani/ROSSI) mostra quantas famílias de cada sobrenome há **hoje** em cada região e província.
 
