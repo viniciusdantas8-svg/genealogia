@@ -143,6 +143,7 @@ Passo a passo para começar: [imigrantes](../metodos/11-imigrantes.md#espanha-po
 | Arnold Wildberger, *Os presidentes da província da Bahia*, 1949 | Vida de cada presidente | trechos |
 | Wanderley Pinho, [*História de um engenho do Recôncavo*](https://archive.org/details/374-pdf-ocr-red), 1946 | Senhores, lavradores e vizinhos | pesquisado |
 | Carlos Ott, [*Povoamento do Recôncavo pelos engenhos, 1536-1888*](https://books.google.com.br/books?id=0vgrAAAAYAAJ), 1996 | Donos de engenho, um por um | trechos |
+| Vincenzo Cernicchiaro, [*Storia della musica nel Brasile*](https://imslp.org/wiki/Storia_della_musica_Brasile_(Cernicchiaro,_Vincenzo)), Milão, 1926, em italiano | Músicos do Brasil até 1925: concertos, orquestras, clubes e professores, com nome e instrumento. PDF grátis, com texto para busca. Procure só o sobrenome: o autor passa o primeiro nome para o italiano, e José pode virar "G.", de Giuseppe. Muita gente aparece só numa lista, sem biografia | pesquisado em 29/12/2026: um sobrenome nas 637 páginas, achado uma vez |
 | Manoel Querino, [*Artistas bahianos*](https://archive.org/details/artistasbahianos01quer), 1911 | Músicos, pintores, artesãos | pesquisado |
 | Sacramento Blake, *Diccionario bibliographico brazileiro*, vol. 1 | Quem publicou alguma coisa | pesquisado |
 | Clóvis Beviláqua, *História da Faculdade de Direito do Recife* | Lista de formados por ano | trechos |
