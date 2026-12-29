@@ -54,7 +54,7 @@ Com as respostas, ele monta o plano de busca e prepara as perguntas para esse pa
 | [Claude Code](https://claude.com/claude-code), no aplicativo (aba Code) ou no terminal | Tudo. Ele baixa este kit sozinho para uma pasta nova, pesquisa, guarda as provas e monta a árvore no seu computador |
 | Claude comum, no site ou no celular | A conversa, a leitura de foto de documento, as perguntas para a família e a lista de onde procurar. Não guarda arquivo no seu computador: entrega os textos prontos para você guardar |
 
-Para ele pesquisar sozinho no FamilySearch, deixe a sua conta aberta no navegador que o Claude usa. A conta é grátis.
+Para ele pesquisar sozinho no FamilySearch, deixe a sua conta aberta no navegador que o Claude usa. A conta é grátis. No aplicativo, peça "abra o FamilySearch para eu entrar na minha conta": a senha é só você que digita. [Veja o passo a passo](metodos/03-familysearch-buscar.md#entrar-na-conta-pelo-aplicativo-do-claude).
 
 - **Prefere baixar você?** [Pegue o ZIP](https://github.com/jotage0410/genealogia-brasil/archive/refs/heads/main.zip), descompacte, abra a pasta no Claude Code e escreva "vamos começar".
 - **Usa outra IA?** Peça: "Leia o AGENTS.md e me ajude a começar".

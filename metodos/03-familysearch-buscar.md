@@ -13,6 +13,20 @@ O [robots.txt](https://www.familysearch.org/robots.txt) pede que robôs não abr
 
 Por isso o kit tem dois modos (a pessoa escolhe na primeira conversa). Nos dois: uma página por vez, sem baixar em massa, parar em qualquer aviso, não contornar bloqueio nem código. O risco é da conta de quem usa.
 
+## Entrar na conta, pelo aplicativo do Claude
+Serve para o modo navegador, no aplicativo de computador, aba Code. O navegador do aplicativo é separado do Chrome e do Safari: estar com a conta aberta neles não basta.
+
+1. A pessoa pede, ou o Claude oferece: "abra o familysearch.org no navegador do aplicativo para eu entrar na minha conta".
+2. A página abre ao lado da conversa. **Quem digita o usuário e a senha é a pessoa**, na página, nunca na conversa.
+3. Ela escreve "já entrei". O Claude segue na mesma aba.
+4. Já há um antepassado falecido na árvore? Ela passa o código da ficha, para ligar em vez de criar outra. O passo a passo está em [lançar](04-familysearch-lancar.md).
+
+**A conta pode sair no meio do trabalho.** Depois de um tempo, o site troca a página pedida pela tela "Entrar no Sistema", em `ident.familysearch.org`. A pessoa entra de novo, e o Claude reabre a ficha para ver o que foi salvo antes de repetir a mudança.
+
+Exemplo inventado: Rita Curió entra na conta, escreve "já entrei" e diz "o Bento Jatobá já está lá, com o código XXXX-XXX: ligue a minha família nele e me mostre antes de salvar".
+
+Testado em 29/12/2026, no aplicativo para Mac. No Windows, não testei. *Engana:* a busca que cai na tela de entrada não é zero, e a mudança pedida naquela hora não foi feita.
+
 ## As quatro buscas
 
 | Busca | Para quê | Endereço |
