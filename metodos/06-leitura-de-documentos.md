@@ -33,6 +33,29 @@
 | pardo, crioulo, preto, cabra, branco | palavras do escrivão, não da pessoa. Transcreva entre aspas |
 | forro, liberto, coartado | quem saiu da escravidão, ou estava pagando por isso |
 
+## Óbito de igreja em latim (Itália)
+Serve para quem tem na mão um assento de morte italiano do século 19: dá para tirar pais, marido ou mulher, idade e enterro sem saber latim.
+
+| No papel | Quer dizer |
+|---|---|
+| *quondam*, *q.* | já falecido. Antes do nome do pai, o pai morreu antes do filho |
+| *quorundam* | antes dos dois pais, provavelmente os dois já tinham morrido |
+| *vir* ... *conjunctus* | marido de |
+| *annorum* 41 | de 41 anos |
+| *hodie ultimum diem habuit* | morreu hoje |
+| *sacramentis munitus* | recebeu os sacramentos: deu tempo de chamar o padre |
+| *altera die* ... *sepultus fuit* | foi sepultado no dia seguinte |
+| *Aloysius*, *Josephus*, *Franciscus* | Luigi, Giuseppe, Francesco |
+
+1. Ache primeiro o nome e a data, no alto do assento.
+2. Logo depois do nome vêm os pais, com *quondam* ou sem. Depois, o marido ou a mulher.
+3. O nome vem declinado: *Benedicti et Mariae* são Benedetto e Maria.
+4. Confira a mulher e os pais num papel civil da família, como o casamento de um filho.
+
+**Exemplo inventado:** *Jatobellus Antonius quondam Benedicti, vir Curiolae Ritae conjunctus, annorum 50* é Antonio Jatobello, filho do falecido Benedetto, marido de Rita Curiola, de 50 anos.
+
+*Engana* porque a idade pode ser a que a pessoa ia completar, "v" e "r" se confundem no sobrenome, e o primeiro nome da mulher pode não ser o do registro civil. Testado em 29/12/2026, num só assento, da segunda metade do século 19, do norte da Itália, lido na foto: o sobrenome da mulher bateu com um registro civil da família, mas o primeiro nome não. Dica de [Lzocatelli](https://github.com/Lzocatelli).
+
 ## Parentesco na dispensa de casamento
 - "Segundo grau igual": primos-irmãos.
 - "Terceiro grau igual": filhos de primos-irmãos.
