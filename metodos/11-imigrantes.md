@@ -368,6 +368,17 @@ No mesmo dia testamos numa pesquisa de verdade, num comune pequeno do sul: nasci
 
 **Índice de dez anos.** A busca por nome falhou, mas você sabe o comune? Em **Cerca nei registri**, escolha o município e não ponha o ano. Procure *Nati, indici decennali* ou *Matrimoni, indici decennali*. Ache a letra, anote o ano e o número do ato e vá ao livro daquele ano. Exemplo inventado: na letra J, "Jatobello, Bento, 1876, n. 40"; no livro de 1876, procure o ato 40. *Engana* porque o número da imagem não é o do ato, e nem todo comune tem esse índice. Testado em 29/12/2026, com índices de 1871 a 1881 no Vêneto e um nascimento conferido; o site deu erro 403 em parte das vezes. Dica de [lucianolbasso-svg](https://github.com/lucianolbasso-svg), na issue [213](https://github.com/jotage0410/genealogia-brasil/issues/213).
 
+**O comune não aparece na lista?** Serve para achar os livros e procurar uma criança sem abrir todas as páginas.
+1. A lista de [Esplora gli archivi](https://antenati.cultura.gov.it/esplora-gli-archivi/) é de arquivos, não de cidades. Clique no Archivio di Stato da província.
+2. Clique em **Cerca nei registri**.
+3. Na coluna da esquerda, em **Località**, clique em **Espandi**. Use o campo **Cerca** da janela: parte da lista fica fora da tela, à direita.
+4. Clique no comune e depois em **Nati**, em **Tipologia**. Embaixo, escolha 100 resultados por página, para ver todos os anos.
+5. Abra o ano. No alto do visor, clique no botão das visualizações e escolha **Galleria**. Procure perto da capa uma página em forma de tabela: é a *Tavola alfabetica annuale*, com a criança, os pais, o dia e a página do assento.
+
+Exemplo inventado: em vez de ler 60 páginas atrás de Bento Jatobá, leia a tabela do ano. Ela diz os pais e a página dele.
+
+*Engana* porque a tabela é só índice: confira o assento. Apesar do nome, em alguns anos ela segue a data, e não o alfabeto: leia até o fim. E a imagem dela pode vir cinza: abra de novo pelo endereço da página, como está acima. Testado em 29/12/2026, num comune do sul, em livros de 1832 a 1840: a tabela era sempre a terceira imagem. Lemos seis anos, dois deles só na segunda tentativa; nos outros três ela não abriu inteira. Dica de [leandrorsampaio](https://github.com/leandrorsampaio).
+
 ### Itália: a busca por nome do Antenati, e o comune sem livro
 Serve em duas horas: quando você tem um sobrenome pouco comum e não sabe o comune, e quando sabe o comune, mas o portal não mostra os livros dele.
 
