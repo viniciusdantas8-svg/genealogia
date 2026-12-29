@@ -69,6 +69,17 @@ No **Centro-Oeste do Paraná**, a sucessão eclesiástica (verificada no portal 
 
 **FamilySearch e buracos (verificado no Catálogo em 26/12/2026):** a coleção estadual da Igreja Católica (`2177282`) cobre de 1704 a 2008 com imagens abertas, mas tem cobertura muito desigual (e inclui alguns registros mal-indexados de outros estados, como Itapiúna/CE). **Guarapuava** (*Catedral Nossa Senhora de Belém*, `koha:659517`, `1809–1935`, 4 rolos: batismos `1810–1928`, filhos livres de escravas `1883–1888`, livros de escravos `1810–1886`, matrimônios `1809–1935` e óbitos `1810–1935`) tem **todas as imagens abertas e pesquisa em texto completo**. Já **Campo Mourão**, **Pitanga**, **Ubiratã** e **Formosa do Oeste** têm **zero livros de igreja catalogados** no FamilySearch — nesses municípios, é preciso contato direto com a secretaria paroquial ou com a cúria diocesana (ver links oficiais acima).
 
+**Castro: parte dos livros de batismo está no FamilySearch como "Castro, Ceará".** É erro do catálogo. Serve para quem procura um batismo em Castro, no Paraná, e não vê os livros de 1852 a 1872 na lista da cidade.
+
+1. Com a conta aberta, procure pelo número do grupo de imagens, e não pelo lugar: `https://www.familysearch.org/pt/records/images/search-results?page=1&imageGroupNumbers=005702147`.
+2. Os números: `005702147`, batismos de julho de 1852 a outubro de 1861; `005702131`, de novembro de 1861 a julho de 1872; `005702148`, índice de batismos de 1876 a 1902.
+3. Para procurar um nome dentro de um deles, use o texto completo preso ao filme: `https://www.familysearch.org/pt/search/full-text/results?q.givenName=Rita&q.groupName=005702147&count=100`.
+4. No texto completo sem filme, não marque "Paraná" no filtro de lugar. Batismos de Castro de outros anos, entre 1795 e 1902, também aparecem na lista como "Castro, Ceará".
+
+Exemplo inventado: Bento Jatobá foi batizado em Castro em 1855. O livro não está na lista de Castro, Paraná. Está no grupo `005702147`.
+
+*Engana* porque o filme vizinho pode ser de outra cidade: leia na folha o nome da vila. Testado em 29/12/2026: no `005702147`, os assentos dizem "Matriz desta Villa de Castro" e citam bairros de lá, e a busca por um nome de mãe trouxe batismos que li na imagem. Dos outros dois números só vi o catálogo, não abri. Algumas imagens do começo do livro são restritas.
+
 ## Antes de 1853 (São Paulo)
 
 Até **1853**, o atual Paraná pertencia à Capitania e depois à Província de São Paulo (Ouvidoria/Comarca de Paranaguá desde 1723; **5ª Comarca de São Paulo — Curitiba e Paranaguá** desde 1812). A emancipação veio pela **Lei Imperial nº 704, de 29/08/1853**, com instalação da Província do Paraná em **19/12/1853**. Na Igreja, o vínculo com a Diocese de São Paulo durou até **1892**.
