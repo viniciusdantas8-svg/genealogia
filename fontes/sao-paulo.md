@@ -139,6 +139,30 @@ Por isso, um livro do século 19 de uma cidade do interior pode estar no arquivo
 
 **Vale do Paraíba: cidade que não está na coleção.** A coleção da igreja de São Paulo no FamilySearch ([2177299](https://www.familysearch.org/search/collection/2177299)) tem Guaratinguetá, Aparecida, Roseira e Lagoinha. Não tem Pindamonhangaba, Taubaté, Lorena, Cachoeira Paulista nem Cruzeiro. Ali o zero não prova nada: tente o cartório, os inventários no texto completo e a cúria. Exemplo inventado: Rita Curió nasceu em Cruzeiro em 1895 e a busca dá zero, porque o livro não está lá. *Engana:* a "Bocaina" da lista não parece ser a antiga Bocaina, que hoje é Cachoeira Paulista. A lista pode crescer. Lida inteira em 27/12/2026. Dica de [pedroapsm](https://github.com/pedroapsm), na issue [268](https://github.com/jotage0410/genealogia-brasil/issues/268).
 
+### Vale do Ribeira: Eldorado (Xiririca), Jacupiranga e Iguape
+
+Serve para achar batismo, casamento e óbito de quem nasceu, casou ou morreu no Vale do Ribeira, de 1814 a 1950. Eldorado se chamava **Xiririca** (o catálogo escreve "Xixirica"). Jacupiranga já foi **Butujuru** e, antes de 1927, era distrito da comarca de **Iguape**.
+
+| Livro | O que tem e que anos cobre | Abre de casa? |
+|---|---|---|
+| [Paróquia N. S. da Guia de Eldorado](https://www.familysearch.org/pt/search/catalog/334585), 6 filmes | Batismos de 1814 a 1923, com buracos; **casamentos só de 1844 a 1864 e de 1903 a 1916**; óbitos de 1869 a 1880 e de 1916 a 1919. Inclui gente de Jacupiranga e de Pariquera-Açu | Sim, com conta grátis |
+| [Paróquia N. S. da Conceição de Jacupiranga](https://www.familysearch.org/pt/search/catalog/334693) | Batismos até 1920, casamentos de 1869 a 1925 e óbitos. Inclui Pariquera-Açu e Cananéia | Sim (o filme 4610869 abriu) |
+| [Registro civil de Jacupiranga](https://www.familysearch.org/pt/search/catalog/514117) | Nascimentos, casamentos e óbitos de 1889 a 2006. O catálogo avisa que parte dos livros queimou num incêndio | Não: imagem só em Centro FamilySearch (filmes 8152827 e 8152828) |
+| Registro civil de Eldorado | Nascimentos de 1889 a 1931 (filme 8157843) e casamentos de 1889 a 1930 (filme 8157844) | Não: imagem só em Centro FamilySearch |
+
+**Como usar:**
+1. **Eldorado, filme 4001334: três livros de batismo misturados.** O item 1 vai de 1869 a 1871 (imagens 1 a 104). O item 2, "Batismos 1871, Nov-1893, Out", que inclui os filhos livres de mães escravizadas, vai da imagem 109 até perto da 330. Os itens 3 a 5 voltam a 1871 e vão até 1887, na imagem 756. Quem abre as últimas imagens acha 1887 e pensa que o filme para ali, mas 1888 a 1893 está no meio. Veja [filme com vários livros](../metodos/03-familysearch-buscar.md#filme-com-vários-livros-ache-onde-cada-um-começa).
+2. **Casamento entre 1865 e 1902 em Eldorado não está online.** Procure o casamento civil (desde 1889, só em Centro FamilySearch) ou a paróquia vizinha. A noiva e o noivo também podiam casar longe: há casais de Xiririca casados em Capão Bonito.
+3. **O padre de Eldorado batizava em lote nas capelas dos bairros**, como Sete Barras, Barras e Jaguary. Num mesmo dia ele fazia 15 ou 20 batismos, com crianças de até um ano. A capela escrita no assento não é, necessariamente, onde a família morava, e o batismo pode ser meses depois do nascimento.
+4. **Óbito de Jacupiranga dos anos 1930** aparece como certidão dentro da coleção "Óbitos: Nossa Senhora das Neves de Iguape" e no índice "Brasil, São Paulo, Registro Civil, 1925-2023". Busque pelo nome com sobrenome, não pelo lugar.
+5. Na busca de texto completo, o link com filtros na URL não funcionou: preencha o formulário em "Alterar a pesquisa" e aplique.
+
+**Exemplo inventado:** Rita Curió nasceu em Xiririca em 1891. A busca por nome dá zero, e as últimas imagens do filme 4001334 são de 1887. No catálogo, o item 2 vai até 1893: na imagem 270 começa 1892, e o batismo dela está ali, com os pais.
+
+**Quando engana:** o "Índice de imagens" desses livros traz datas impossíveis, como "0245" ou "1640", e o nome da criança quase nunca: leia a imagem. Numa mesma página há batismos da Matriz e de capelas. Algumas imagens não carregam ("Não é possível exibir a imagem"): abra pelo link da imagem (`ark:/61903/3:1:...`), que mostra também o nome do livro no alto. O índice do registro civil errou a idade num óbito (leu 58 onde a imagem diz 28).
+
+Testado em 29/12/2026: catálogo de Eldorado lido inteiro, e o livro de 1871 a 1893 lido na imagem, assento por assento, de abril de 1891 a agosto de 1892. Nos livros de Jacupiranga, um óbito de 1934 e um casamento de 1948, de gente de Jacupiranga casada na capital, foram achados e lidos. Dica de [marproducoes](https://github.com/marproducoes).
+
 ### Santa Cruz das Palmeiras e Casa Branca: a quem pedir
 
 Em 28/12/2026, o catálogo do FamilySearch só tinha livros de cartório dessas duas cidades. Para batismo, casamento ou óbito de igreja, o caminho é pedir:
