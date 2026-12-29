@@ -81,6 +81,22 @@ Exemplo inventado: Bento Jatobá foi batizado em Varjota em 1905. A paróquia de
 
 *Engana* porque a data de criação não diz o ano do primeiro livro nem onde os volumes estão hoje. Conferido em 29/12/2026 na região Araras: Varjota (09/02/2008) e Reriutaba (03/11/1936). Ninguém escreveu para as secretarias. Dica de [lucassoaresol](https://github.com/lucassoaresol), no [PR 223](https://github.com/jotage0410/genealogia-brasil/pull/223).
 
+## Prefeitos e vereadores: resultados das eleições de 1947 a 1992
+
+O Tribunal Regional Eleitoral do Ceará publica os [resultados das eleições de 1930 a 1994](https://www.tre-ce.jus.br/eleicao/resultados), um arquivo ZIP por ano, grátis e sem cadastro. Serve para conferir a história de que "o avô foi prefeito" ou "foi vereador": dá o nome inteiro, o partido, os votos e se a pessoa foi eleita, ficou de suplente ou perdeu.
+
+1. Veja a cidade a que o lugar pertencia naquele ano.
+2. Baixe um ano que tenha **Prefeito** ou **Vereador** na lista: 1947, 1950, 1954, 1958, 1962, 1966, 1970, 1972, 1976, 1982, 1985, 1988 e 1992. O arquivo de 1984 é só de Maracanaú.
+3. Abra a planilha `Prefeito-Vereador - Resultados dos Municípios`. Cada cidade é uma aba.
+4. Em alguns anos há também `Prefeito - Eleitos` e `Vereador - Eleitos`, com o estado inteiro numa folha só. Procure ali só o sobrenome, com Ctrl+F.
+5. Achou o nome? Com o ano e o partido, vá ao jornal da época e às atas da câmara, que podem trazer a família.
+
+Exemplo inventado: a família conta que Simão Jatobá "mandou na Vila do Ipê". Na planilha de 1954 ele está como vereador, suplente, com 37 votos. O prefeito eleito era outro.
+
+*Engana* porque a lista não dá pais, idade nem cônjuge: sozinha, é pista, e há muito xará de uma cidade para outra. O nome da aba vem cortado ("LAVRAS DA MANGA"). A grafia muda (Sousa e Souza). Os outros anos da página são de eleição para deputado, senador, governador ou presidente. Use para quem já morreu: nos anos mais novos, muita gente está viva.
+
+Testado em 29/12/2026: baixamos 1947, 1958, 1970, 1982, 1988 e 1992. Como controle, procuramos dois prefeitos que já conhecíamos por outra fonte, eleitos em 1958 e em 1970, e os dois estavam lá.
+
 ## Cuidados daqui
 
 - **O nome da cidade sai torto no índice.** Já vimos "Acaracu", "Acara - u" e até "Nicara - ú" para Acaraú. Deu zero com o lugar? Tire o lugar, ou procure por um pedaço do nome. O zero pode ser falso: em 12/2026, um prenome raro buscado com o lugar "Acaraú" deu zero, e a pessoa estava em dois nascimentos de lá, como mãe. Ela só apareceu na busca pelo marido, sem lugar.

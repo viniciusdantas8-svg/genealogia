@@ -10,7 +10,7 @@ Quem teve farda, batina ou cargo deixou papel fora da igreja. Ao achar uma profi
 | **Professor** | relatório de presidente de província, jornal ("despachos"), concurso, diário oficial |
 | **Funcionário** | nomeação, licença, montepio, aposentadoria no diário oficial |
 | **Empregado de empresa** | recurso trabalhista no diário da justiça, sindicato, revista da empresa |
-| **Prefeito, vereador, juiz de paz** | lista de prefeitos da cidade, atas da câmara, Boletim Eleitoral |
+| **Prefeito, vereador, juiz de paz** | lista de prefeitos da cidade, atas da câmara, Boletim Eleitoral, resultados do tribunal eleitoral do estado (no [Ceará](../fontes/ceara.md#prefeitos-e-vereadores-resultados-das-eleições-de-1947-a-1992), de 1947 em diante) |
 | **Comerciante** | almanaque, imposto de indústrias e profissões, anúncio, falência |
 | **Estudante** | livros de matrícula de faculdade, passaporte interno, tese |
 
