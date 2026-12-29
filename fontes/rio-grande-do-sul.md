@@ -42,6 +42,19 @@ Exemplo inventado: a busca por `Jatobá` traz o testamento de Bento Jatobá, com
 
 *Engana* de quatro jeitos. A busca é por som e mistura sobrenomes parecidos. A comarca pode ser a da cidade vizinha: olhe também o município. Data `01/01` parece só preenchimento: conte com o ano. E o mesmo nome pode aparecer como morto e como inventariante, o que pode ser erro do índice. Testado em 28/12/2026.
 
+**A busca ficou em "carregando" e não termina?** Não é "não achei". A página fala em intervalo máximo de 20 anos, mas com 20 exatos ela não abriu para nós.
+
+1. Preencha os anos com 19 de diferença, no máximo: 1868 a 1887, e não 1868 a 1888. Continuou travada? Diminua mais.
+2. Só acredite no zero quando a página mostrar o número de registros.
+3. Sobrenome comum demais? Procure pelo nome mais raro da viúva ou da mãe: a busca também lê quem cuidou do inventário.
+4. Vá até uns dez anos depois da morte. O inventário podia ser aberto bem mais tarde.
+
+Exemplo inventado: Bento Jatobá morreu por volta de 1870. A busca de 1868 a 1888 travou; a de 1868 a 1887 mostrou o inventário dele, de 1877, feito pela viúva.
+
+**Para pedir a cópia**, escreva para tele-apers@spgg.rs.gov.br, com número, ano, comarca e nomes. Para marcar visita: saladepesquisa@spgg.rs.gov.br. O arquivo também copia registros de cartório de 1929 a 1975, só para informação: mande nome, data do registro e cartório. O preço não está na página; pergunte.
+
+Testado em 29/12/2026: o mesmo sobrenome abriu com 19 anos (245 registros) e travou com 20. Comparamos com um sobrenome só, e o site pode mudar. Dica de [bruschu](https://github.com/bruschu).
+
 ### Colonos chegados a Porto Alegre de 1857 a 1863
 O livro diz o dia da chegada e a colônia de destino. Tem um índice datilografado por sobrenome. A busca comum por nome pode não mostrar este livro, mas a busca por texto entra no filme: [comece por ela](#o-mesmo-filme-pela-busca-de-texto) e folheie se vier zero.
 
