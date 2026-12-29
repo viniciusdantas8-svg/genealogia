@@ -213,6 +213,17 @@ Exemplo inventado: o batismo de Rita Curió, de 1850, diz os quatro avós. Procu
 
 *Engana* porque o índice erra o lugar e o nome: um registro da Matriz estava como se fosse de Bananeiras, na Paraíba, e há primeiro nome trocado por outro parecido. Testado em 29/12/2026: dez batismos, de 1789 a 1880, lidos na imagem. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [228](https://github.com/jotage0410/genealogia-brasil/issues/228).
 
+### Rio Grande: óbitos de 1864 a 1876, buscando pela origem
+Serve para estrangeiro que morreu na cidade de Rio Grande e que a busca pelo sobrenome não acha. São os óbitos da Matriz de São Pedro.
+
+1. No [texto completo](https://www.familysearch.org/pt/search/full-text) do FamilySearch, com conta grátis, escreva o número do filme, **004001523**, no campo do grupo de imagens.
+2. Procure o sobrenome. Deu zero? Procure a **origem**: `Italia`, e depois outras formas, como `Genova`.
+3. Abra cada folha que vier e leia todos os assentos, na imagem. Compare o primeiro nome, a idade, o estado civil e a data.
+
+Exemplo inventado: "Jatobá" dá zero no filme. "Italia" traz vinte folhas, e numa delas está "Bento Jacobá, 48 anos, casado, natural da Italia".
+
+*Engana* porque o óbito pode não dizer o nome da mulher nem dos pais: sem outro papel, é provável, não provado. E a transcrição também erra a palavra da origem. Testado em 29/12/2026: o sobrenome deu zero, "Italia" trouxe 20 resultados, e o óbito estava numa das quatro folhas lidas.
+
 ### Três Forquilhas: livro luterano com cópia em português
 Serve para família alemã do Litoral Norte e para católico que casou com moça evangélica.
 
