@@ -170,8 +170,39 @@ Passo a passo para começar: [imigrantes](../metodos/11-imigrantes.md#espanha-po
 | Cristóvão Alão de Morais, [*Pedatura lusitana*](https://archive.org/details/pedatura-lusitana) | Portugal | pesquisado |
 | *Anuário Genealógico Brasileiro*, vol. 2 | Brasil | pesquisado |
 | *Nobres e titulares baianos* | Bahia, Império | pesquisado |
+| [Famílias Sertanejas](https://www.genealogiapernambucana.com.br), base com busca por sobrenome e por localidade, e PDFs de livros por família | Sertão de Pernambuco (Floresta, Betânia, Serra Talhada) e arredores, de 25 anos de pesquisa em cartório, igreja e entrevista | pesquisado em 27/12/2026 |
+| Eduardo Padilha dos Santos, *Família Tenório de Albuquerque — O Barão de Palmeira dos Índios* | Agreste de Alagoas | só vimos que existe |
+| Francisco Peixoto Duarte, *Genealogia das famílias alagoanas: apontamentos para história pátria*, Revista do IHGAL, 1901 | Alagoas, Império | só vimos que existe |
+| José Gomes Pereira Pinto, *Histórico genealógico de famílias dos estados de Alagoas e Pernambuco*, Rio de Janeiro, 1942 | Alagoas e Pernambuco | só vimos que existe |
+| *Ramos de Uma Grande Árvore* (2012), 145 páginas: Cartaxo, Melo, Pereira Santos, Rocha Pires | Agreste alagoano até Arapiraca | **o site saiu do ar**; recuperável pelo Internet Archive |
 
 Livro de genealogia antigo cobre as famílias ricas. Não achar ali não prova nada, e achar pede papel que confirme.
+
+#### Genealogia de um estado alcança o estado vizinho
+
+Vale procurar a família num estado em que ela nunca morou, quando os dois foram a mesma província. **Alagoas foi comarca de Pernambuco até 1817**, então genealogia pernambucana antiga alcança famílias alagoanas. O mesmo raciocínio serve a outros pares, listados em [toponímia e desmembramentos](../metodos/19-toponimia-e-desmembramentos.md#por-que-o-registro-está-em-outra-cidade).
+
+Na base pernambucana acima, a busca abre direto pelo endereço, sem passar pelo formulário:
+`https://www.genealogiapernambucana.com.br/surname.asp?pesquisa=SOBRENOME&op=1`
+
+#### Armadilha ao ler o PDF dessas obras: o acento engana o `grep`
+
+Texto extraído de PDF costuma guardar o acento **separado da letra**. O `grep` então devolve **zero** para uma palavra que está no arquivo, e quem confia nele conclui que o nome não aparece no livro.
+
+Conferido em 27/12/2026: num texto com **141 ocorrências** de um município, `grep -c` pelo nome dele devolveu **0**.
+
+Conte em Python, tirando os acentos dos dois lados antes de comparar:
+
+```python
+import unicodedata
+def sem(t):
+    t = unicodedata.normalize('NFKD', t)
+    return ''.join(c for c in t if not unicodedata.combining(c)).lower()
+
+achou = sem(texto).count(sem('Pássaro Jatobá'))
+```
+
+*Engana* quando o PDF foi digitalizado sem reconhecimento de texto: aí não há texto nenhum para contar, com acento ou sem.
 
 ## Coleções de documentos impressos
 
